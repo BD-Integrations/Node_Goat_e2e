@@ -7,17 +7,17 @@ on:
   workflow_dispatch:
 jobs:
   build:  # Define a job named 'build'
-    runs-on: [self-hosted]  # Self Hosted Runner mac
+    #runs-on: [self-hosted]  # Self Hosted Runner mac
     #runs-on: [self-hosted,linux, docker]  # Self Hosted Runner docker linux
     #runs-on: [ubuntu-latest]
-    #runs-on: [windows-latest]
+    runs-on: [windows-latest]
     steps:  # List of steps to execute in this job
       - name: Checkout Source  # Step to check out the repository code
         uses: actions/checkout@v4 # Use the checkout action to clone the repo
       - name: Polaris Full Scan  # Step for running a full CNC Scan
         #uses: blackduck-inc/black-duck-security-scan@v2.7.1  # Use the Black Duck security scan action
         #uses: blackduck-inc/black-duck-security-scan@SIGINT-4621
-        uses: blackduck-inc/black-duck-security-scan@latest
+        uses: blackduck-inc/black-duck-security-scan@2.9.0
         with:
            #detect_args: '--detect.diagnostic=true'
            polaris_server_url: ${{secrets.POLARIS_SERVER_URL}}
