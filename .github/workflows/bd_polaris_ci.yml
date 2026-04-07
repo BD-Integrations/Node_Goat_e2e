@@ -69,7 +69,6 @@ jobs:
           #polaris_test_sca_type: "SCA-PACKAGE"
          #async mode
          # polaris_waitForScan: false  # Used to support the async mode
-
         ### Uncomment below configuration for source code upload 
            #project_directory: "/Users/madhavanr/GitHubTest_E2E/Repos/SastScaIssueSSS.zip"
           #polaris_assessment_mode: "SOURCE_UPLOAD"
