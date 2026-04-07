@@ -17,7 +17,7 @@ jobs:
       - name: Polaris Full Scan  # Step for running a full CNC Scan
         #uses: blackduck-inc/black-duck-security-scan@v2.7.1  # Use the Black Duck security scan action
         #uses: blackduck-inc/black-duck-security-scan@SIGINT-4621
-        uses: blackduck-inc/black-duck-security-scan@2.9.0
+        uses: blackduck-inc/black-duck-security-scan@v2.9.0
         with:
            #detect_args: '--detect.diagnostic=true'
            polaris_server_url: ${{secrets.POLARIS_SERVER_URL}}
