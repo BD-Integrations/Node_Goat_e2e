@@ -13,8 +13,8 @@ jobs:
       - name: Checkout Source  # Step to check out the repository code
         uses: actions/checkout@v4 # Use the checkout action to clone the repo
       - name: Black Duck Coverity Scan  # Step for running a full CNC Scan
-        #uses: blackduck-inc/black-duck-security-scan@v2.9.0
-        uses: blackduck-inc/black-duck-security-scan@v2
+        uses: blackduck-inc/black-duck-security-scan@v2.9.0
+        #uses: blackduck-inc/black-duck-security-scan@v2
         with:
           #bridgecli_download_url: https://artifactory.tools.duckutil.net/artifactory/clops-local/integrations/bridge/binaries/bridge-cli-bundle/4.1.1rc1/bridge-cli-bundle-4.1.1rc1-macos_arm.zip
           #Scanning Reqiured Fileds ** CNC/Thin client
