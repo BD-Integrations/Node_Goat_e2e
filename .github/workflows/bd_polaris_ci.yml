@@ -7,9 +7,9 @@ on:
   workflow_dispatch:
 jobs:
   build:  # Define a job named 'build'
-    runs-on: [self-hosted]  # Self Hosted Runner mac
+    #runs-on: [self-hosted]  # Self Hosted Runner mac
     #runs-on: [self-hosted,linux, docker]  # Self Hosted Runner docker linux
-    #runs-on: [ubuntu-latest]
+    runs-on: [ubuntu-latest]
     #runs-on: [windows-latest]
     steps:  # List of steps to execute in this job
       - name: Checkout Source  # Step to check out the repository code
@@ -83,7 +83,7 @@ jobs:
            polaris_reports_sarif_create: true  
            polaris_reports_sarif_groupSCAIssues: true
            polaris_reports_sarif_issue_types: 'SCA,SAST'
-          #polaris_reports_sarif_file_path: '/Users/madhavanr/GitHubTest_E2E/sarif_Path/Polris_Sarif_Reports.json' # File path (including file name) where SARIF report is created.
+          polaris_reports_sarif_file_path: '/Users/madhavanr/GitHubTest_E2E/sarif_Path/Polris_Sarif_Reports.json' # File path (including file name) where SARIF report is created.
            #polaris_reports_sarif_severities: "CRITICAL,HIGH"
            #polaris_upload_sarif_report: true 
         # github_token: ${{ secrets.GITHUB_TOKEN }} # Required when polaris_upload_sarif_report is set as true
