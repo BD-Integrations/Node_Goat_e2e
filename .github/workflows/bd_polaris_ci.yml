@@ -18,7 +18,7 @@ jobs:
         #uses: blackduck-inc/black-duck-security-scan@v2.7.1  # Use the Black Duck security scan action
         #uses: blackduck-inc/black-duck-security-scan@SIGINT-4621
         #uses: blackduck-inc/black-duck-security-scan@v2
-        uses: blackduck-inc/black-duck-security-scan@v2.9.0
+        uses: blackduck-inc/black-duck-security-scan@v2
         with:
            detect_args: '--detect.diagnostic=true'
            polaris_server_url: ${{secrets.POLARIS_SERVER_URL}}
@@ -63,7 +63,7 @@ jobs:
           
           ### Uncomment below configuration if Bridge diagnostic files needs to be uploaded
            include_diagnostics: true
-           #polaris_fixpr_enabled: true
+           polaris_fixpr_enabled: true
 
          ### Signature scan
           #polaris_test_sca_type: "SCA-SIGNATURE"
@@ -83,7 +83,7 @@ jobs:
            polaris_reports_sarif_create: true  
            polaris_reports_sarif_groupSCAIssues: true
            polaris_reports_sarif_issue_types: 'SCA,SAST'
-           polaris_reports_sarif_file_path: '/Users/madhavanr/GitHubTest_E2E/sarif_Path/Polris_Sarif_Reports.json' # File path (including file name) where SARIF report is created.
+           #polaris_reports_sarif_file_path: '/Users/madhavanr/GitHubTest_E2E/sarif_Path/Polris_Sarif_Reports.json' # File path (including file name) where SARIF report is created.
            #polaris_reports_sarif_severities: "CRITICAL,HIGH"
            #polaris_upload_sarif_report: true 
         # github_token: ${{ secrets.GITHUB_TOKEN }} # Required when polaris_upload_sarif_report is set as true
