@@ -44,9 +44,9 @@ jobs:
           blackducksca_waitForScan: true
           blackducksca_reports_sarif_create: true
           #blackducksca_reports_sarif_severities: 'High'
-          #blackducksca_upload_sarif_report: true
+          blackducksca_upload_sarif_report: true
           #Fix PR Config
-          blackducksca_fixpr_enabled: true
+          #blackducksca_fixpr_enabled: true
           #blackducksca_fixpr_maxCount: 3
           #blackducksca_fixpr_filter_severities: 'CRITICAL,HIGH'
           #blackducksca_fixpr_useUpgradeGuidance: 'SHORT_TERM,LONG_TERM'
