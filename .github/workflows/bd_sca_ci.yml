@@ -46,6 +46,7 @@ jobs:
           #blackducksca_reports_sarif_severities: 'High'
           #blackducksca_upload_sarif_report: true
           network_airgap: true
+          
           #Fix PR Config
           #blackducksca_fixpr_enabled: true
           #blackducksca_fixpr_maxCount: 3
