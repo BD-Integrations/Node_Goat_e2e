@@ -24,7 +24,7 @@ jobs:
            polaris_server_url: ${{secrets.POLARIS_SERVER_URL}}
            polaris_access_token: ${{secrets.POLARIS_ACCESS_TOKEN}}
            polaris_assessment_types: "SAST,SCA"
-           coverity_version: "2025.9.1"
+           #coverity_version: "2025.9.1"
            
            #Github Issue Related
           
@@ -32,7 +32,7 @@ jobs:
            #polaris_externalIssues_types: "SCA,SAST"
            #polaris_externalIssues_severities: "medium"
            #polaris_externalIssues_groupSCAIssues: false
-           polaris_externalIssues_maxCount: 2
+           #polaris_externalIssues_maxCount: 2
            #polaris_branch_name: "master"
         
            bridgecli_download_url: https://artifactory.tools.duckutil.net/artifactory/clops-local/integrations/bridge/binaries/bridge-cli-bundle/4.2.0rc5/bridge-cli-bundle-4.2.0rc5-macos_arm.zip
@@ -63,7 +63,7 @@ jobs:
           
           ### Uncomment below configuration if Bridge diagnostic files needs to be uploaded
            include_diagnostics: true
-           #polaris_fixpr_enabled: true
+           polaris_fixpr_enabled: true
            polaris_fixpr_maxCount: 2
 
          ### Signature scan
@@ -82,9 +82,9 @@ jobs:
     
         ### SARIF report generation and upload to GitHub Adavanced Security Tab: Uncomment below to enable
            polaris_reports_sarif_create: true  
-           polaris_reports_sarif_groupSCAIssues: true
-           polaris_reports_sarif_issue_types: 'SCA,SAST'
-           polaris_reports_sarif_file_path: '/Users/madhavanr/GitHubTest_E2E/sarif_Path/Polris_Sarif_Reports.json' # File path (including file name) where SARIF report is created.
+           #polaris_reports_sarif_groupSCAIssues: true
+           #polaris_reports_sarif_issue_types: 'SCA,SAST'
+           #polaris_reports_sarif_file_path: '/Users/madhavanr/GitHubTest_E2E/sarif_Path/Polris_Sarif_Reports.json' # File path (including file name) where SARIF report is created.
            #polaris_reports_sarif_severities: "CRITICAL,HIGH"
            polaris_upload_sarif_report: true 
         # github_token: ${{ secrets.GITHUB_TOKEN }} # Required when polaris_upload_sarif_report is set as true
