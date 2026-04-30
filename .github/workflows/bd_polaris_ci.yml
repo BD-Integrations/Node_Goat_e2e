@@ -24,11 +24,11 @@ jobs:
            polaris_server_url: ${{secrets.POLARIS_SERVER_URL}}
            polaris_access_token: ${{secrets.POLARIS_ACCESS_TOKEN}}
            polaris_assessment_types: "SAST,SCA"
-           #coverity_version: "2025.9.1"
+           coverity_version: "2025.9.1"
            
            #Github Issue Related
           
-           polaris_externalIssues_create: true
+           #polaris_externalIssues_create: true
            #polaris_externalIssues_types: "SCA,SAST"
            #polaris_externalIssues_severities: "medium"
            #polaris_externalIssues_groupSCAIssues: false
@@ -57,13 +57,13 @@ jobs:
           #polaris_assessment_types: "SAST"
       
           #Test Location - new resource
-           polaris_test_sast_location: hybrid
-           polaris_test_sca_location: hybrid
+           polaris_test_sast_location: local
+           polaris_test_sca_location: remote
            polaris_waitForScan: true
           
           ### Uncomment below configuration if Bridge diagnostic files needs to be uploaded
            include_diagnostics: true
-           polaris_fixpr_enabled: true
+           #polaris_fixpr_enabled: true
            polaris_fixpr_maxCount: 2
 
          ### Signature scan
