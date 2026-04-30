@@ -9,7 +9,7 @@ jobs:
   build:  # Define a job named 'build'
     #runs-on: [self-hosted]  # Self Hosted Runner mac
     #runs-on: [self-hosted,linux, docker]  # Self Hosted Runner docker linux
-    runs-on: [ubuntu-latest]
+    runs-on: [ubuntu-22.04]
     #runs-on: [windows-2022]
     steps:  # List of steps to execute in this job
       - name: Checkout Source  # Step to check out the repository code
@@ -24,7 +24,7 @@ jobs:
            polaris_server_url: ${{secrets.POLARIS_SERVER_URL}}
            polaris_access_token: ${{secrets.POLARIS_ACCESS_TOKEN}}
            polaris_assessment_types: "SAST,SCA"
-           coverity_version: "2025.9.1"
+           $coverity_version: "2025.9.1"
            
            #Github Issue Related
           
