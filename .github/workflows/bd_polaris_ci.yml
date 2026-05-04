@@ -73,7 +73,7 @@ jobs:
           #polaris_test_sca_type: "SCA-SIGNATURE"
           #polaris_test_sca_type: "SCA-PACKAGE"
            polaris_test_sca_type: "SCA-BINARY"
-           polaris_artifactToUpload: '/Users/madhavanr/E2E/Epic/INDELIVER751&752/sample-binaries/sample-binary.jar'
+           polaris_artifactToUpload: "/Users/madhavanr/E2E/Epic/INDELIVER751&752/sample-binaries/sample-binary.jar.zip"
          #async mode
          # polaris_waitForScan: false  # Used to support the async mode
         ### Uncomment below configuration for source code upload 
