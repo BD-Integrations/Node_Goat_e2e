@@ -7,9 +7,9 @@ on:
   workflow_dispatch:
 jobs:
   build:  # Define a job named 'build'
-    #runs-on: [self-hosted]  # Self Hosted Runner mac
+    runs-on: [self-hosted]  # Self Hosted Runner mac
     #runs-on: [self-hosted,linux, docker]  # Self Hosted Runner docker linux
-    runs-on: [ubuntu-latest]
+    #runs-on: [ubuntu-latest]
     #runs-on: [windows-2022]
     steps:  # List of steps to execute in this job
       - name: Checkout Source  # Step to check out the repository code
