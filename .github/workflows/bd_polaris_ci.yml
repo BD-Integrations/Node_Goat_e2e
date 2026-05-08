@@ -73,7 +73,7 @@ jobs:
           #polaris_test_sca_type: "SCA-SIGNATURE"
           #polaris_test_sca_type: "SCA-PACKAGE"
            polaris_test_sca_type: "SCA-BINARY"
-           polaris_artifactToUpload: "/Users/madhavanr/E2E/Epic/INDELIVER751&752/Test/Binary/vulnerable-dlls-test/test-bin-war/war/vulnerable-api-2.0.war"
+           polaris_artifactToUpload: "/Users/madhavanr/E2E/Epic/INDELIVER751&752/Test/Binary/test-extensions/dll/Newtonsoft.Json.dll"
          #async mode
          # polaris_waitForScan: false  # Used to support the async mode
         ### Uncomment below configuration for source code upload 
@@ -100,6 +100,6 @@ jobs:
         # Rapid Scans
            #polaris_test_sast_Type: 'SAST_RAPID'   
            #polaris_test_sast_Type: 'SAST_FULL'      
-           #mark_build_status: 'Failed'
+           mark_build_status: 'success'
 
               
