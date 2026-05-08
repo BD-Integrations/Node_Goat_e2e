@@ -61,8 +61,8 @@ jobs:
       
           #Test Location - new resource
            #polaris_test_sast_location: local
-           polaris_test_sca_location: remote
-           polaris_waitForScan: true
+           #polaris_test_sca_location: remote
+           polaris_waitForScan: false
           
           ### Uncomment below configuration if Bridge diagnostic files needs to be uploaded
            include_diagnostics: true
@@ -72,7 +72,7 @@ jobs:
          ### Signature scan
           #polaris_test_sca_type: "SCA-SIGNATURE"
           #polaris_test_sca_type: "SCA-PACKAGE"
-           polaris_test_sca_type: "SCA--BINARY"
+           polaris_test_sca_type: "SCA-BINARY"
            polaris_artifactToUpload: "/Users/madhavanr/E2E/Epic/INDELIVER751&752/Test/Binary/test-extensions/dll/Newtonsoft.Json.dll"
          #async mode
          # polaris_waitForScan: false  # Used to support the async mode
