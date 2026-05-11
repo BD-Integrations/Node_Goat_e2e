@@ -1,8 +1,8 @@
 pipeline {
     agent any
-    // agent {
-    //     label 'akib-mac-runner'
-    // }
+    agent {
+        label 'akib-mac-runner'
+    }
     stages {
         stage("BlackDuckSecruityScan") {
             when {
@@ -15,8 +15,8 @@ pipeline {
             steps {
                 script {
                     def status = security_scan product: 'polaris',
-                        polaris_artifactToUpload: 'C:\\Users\\MaksudUrRahman\\Downloads\\blackduck-binary-scan-test-package\\vulnerable-dlls-test\\test-extensions\\dll\\Newtonsoft.Json.dll',
-                        // polaris_artifactToUpload: '/Users/akibuz/Downloads/Newtonsoft.Json.dll',
+                        // polaris_artifactToUpload: 'C:\\Users\\MaksudUrRahman\\Downloads\\blackduck-binary-scan-test-package\\vulnerable-dlls-test\\test-extensions\\dll\\Newtonsoft.Json.dll',
+                        polaris_artifactToUpload: '/Users/akibuz/Downloads/Newtonsoft.Json.dll',
                         polaris_test_sca_type: 'SCA-BINARY',
                         polaris_fixpr_enabled: true,
                         polaris_assessment_types: 'SAST,SCA',
