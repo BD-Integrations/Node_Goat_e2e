@@ -1,7 +1,8 @@
 pipeline {
-    agent {
-        label 'akib-mac-runner'
-    }
+    agent any
+    // agent {
+    //     label 'akib-mac-runner'
+    // }
     stages {
         stage("BlackDuckSecruityScan") {
             when {
