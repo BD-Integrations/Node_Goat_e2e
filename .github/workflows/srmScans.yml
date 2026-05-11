@@ -11,7 +11,7 @@ jobs:
         uses: actions/checkout@v4
       - name: SRM Scan
         #uses: blackduck-inc/black-duck-security-scan@v2
-        uses: blackduck-inc/black-duck-security-scan@v2.9.0
+        uses: blackduck-inc/black-duck-security-scan@v2.10.0
         with:
           ### SCANNING: Required fields
           bridgecli_download_url: "https://artifactory.tools.duckutil.net/artifactory/clops-local/integrations/bridge/binaries/bridge-cli-bundle/4.2.1rc2/bridge-cli-bundle-4.2.1rc2-macos_arm.zip"
