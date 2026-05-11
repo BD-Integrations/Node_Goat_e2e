@@ -1,5 +1,5 @@
 pipeline {
-    agent any
+    // agent any
     agent {
         label 'akib-mac-runner'
     }
