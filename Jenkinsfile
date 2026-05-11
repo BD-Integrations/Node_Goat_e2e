@@ -8,7 +8,7 @@ pipeline {
             when {
                 // Triggering Black Duck Security Scan on master branch or Pull Request
                 anyOf {
-                    branch 'main'
+                    branch 'master'
                     branch pattern: "PR-\\d+", comparator: "REGEXP"
                 }
             }
