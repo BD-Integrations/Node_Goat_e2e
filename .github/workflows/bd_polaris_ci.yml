@@ -29,8 +29,8 @@ jobs:
            
            #Github Issue Related
           
-           #polaris_externalIssues_create: true
-           polaris_externalIssues_types: "SCA,SAST"
+           polaris_externalIssues_create: true
+           #polaris_externalIssues_types: "SCA,SAST"
            #polaris_externalIssues_severities: "medium"
            #polaris_externalIssues_groupSCAIssues: false
            #polaris_externalIssues_maxCount: 2
@@ -66,7 +66,7 @@ jobs:
           
           ### Uncomment below configuration if Bridge diagnostic files needs to be uploaded
            include_diagnostics: true
-           polaris_fixpr_enabled: true
+           #polaris_fixpr_enabled: true
            polaris_fixpr_maxCount: 2
 
          ### Signature scan
