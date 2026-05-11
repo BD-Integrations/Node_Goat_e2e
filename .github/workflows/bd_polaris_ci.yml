@@ -73,7 +73,8 @@ jobs:
           #polaris_test_sca_type: "SCA-SIGNATURE"
           #polaris_test_sca_type: "SCA-PACKAGE"
            polaris_test_sca_type: "SCA-BINARY"
-           polaris_artifactToUpload: "/Users/madhavanr/E2E/Epic/INDELIVER751&752/Test/Binary/test-extensions/dll/Newtonsoft.Json.dll"
+           #polaris_artifactToUpload: "/Users/madhavanr/E2E/Epic/INDELIVER751&752/Test/Binary/test-extensions/dll/Newtonsoft.Json.dll"
+           polaris_artifactToUpload: "C:\\Users\\MaksudUrRahman\\Downloads\\blackduck-binary-scan-test-package\\vulnerable-dlls-test\\test-extensions\\dll\\Newtonsoft.Json.dll"
          #async mode
          # polaris_waitForScan: false  # Used to support the async mode
         ### Uncomment below configuration for source code upload 
