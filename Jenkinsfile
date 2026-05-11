@@ -20,7 +20,7 @@ pipeline {
                         polaris_test_sca_type: 'SCA-BINARY',
                         polaris_fixpr_enabled: true,
                         polaris_assessment_types: 'SAST,SCA',
-                        include_diagnostics: true
+                        include_diagnostics: true,
 
                       // Uncomment if below parameters are not set in global configuration
                       // polaris_server_url: 'POLARIS_SERVER_URL',
@@ -29,8 +29,8 @@ pipeline {
                       // bitbucket_username:'BITBUCKET_USERNAME' // Used for bitbucket cloud pr comment if app password is set as bitbucket_token 
                          
                       //Optional for multibranch pipeline
-                      // polaris_application_name: 'POLARIS_APPLICATION_NAME', 
-                      // polaris_project_name: 'POLARIS_PROJECT_NAME',
+                      polaris_application_name: 'binary-scan-mk-11may', 
+                      polaris_project_name: 'binary-scan-mk-11may'
                       // polaris_branch_name: 'BRANCH_NAME',
                       // polaris_waitForScan: false,    // Used to support the async mode
                       // project_directory: "PROJECT_DIRECTORY",
