@@ -19,7 +19,7 @@ jobs:
         #uses: blackduck-inc/black-duck-security-scan@SIGINT-4621
         #uses: blackduck-inc/black-duck-security-scan@v2
         #uses: blackduck-inc/black-duck-security-scan@v2
-        uses: blackduck-inc/black-duck-security-scan@v2.10.0
+        uses: blackduck-inc/black-duck-security-scan@v2
         with:
            #detect_args: '--detect.diagnostic=true'
            polaris_server_url: ${{secrets.POLARIS_SERVER_URL}}
@@ -72,8 +72,8 @@ jobs:
          ### Signature scan
           #polaris_test_sca_type: "SCA-SIGNATURE"
           #polaris_test_sca_type: "SCA-PACKAGE"
-           polaris_test_sca_type: "SCA-BINARY"
-           polaris_artifactToUpload: "/Users/madhavanr/E2E/Epic/INDELIVER751&752/Test/Binary/test-extensions/dll/Newtonsoft.Json.dll"
+           #polaris_test_sca_type: "SCA-BINARY"
+           #polaris_artifactToUpload: "/Users/madhavanr/E2E/Epic/INDELIVER751&752/Test/Binary/test-extensions/dll/Newtonsoft.Json.dll"
            #polaris_artifactToUpload: "C:\\Users\\MaksudUrRahman\\Downloads\\blackduck-binary-scan-test-package\\vulnerable-dlls-test\\test-extensions\\dll\\Newtonsoft.Json.dll"
          #async mode
          # polaris_waitForScan: false  # Used to support the async mode
