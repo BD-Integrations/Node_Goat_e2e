@@ -25,7 +25,7 @@ jobs:
            
           
         with:
-          #blackducksca_externalIssues_create: true
+          blackducksca_externalIssues_create: true
           #blackducksca_externalIssues_severities: "Low"
           #blackducksca_externalIssues_groupSCAIssues: false
           blackducksca_externalIssues_maxCount: 3
@@ -48,7 +48,7 @@ jobs:
           #network_airgap: true
           
           #Fix PR Config
-          #blackducksca_fixpr_enabled: true
+          blackducksca_fixpr_enabled: true
           #blackducksca_fixpr_maxCount: 3
           #blackducksca_fixpr_filter_severities: 'CRITICAL,HIGH'
           #blackducksca_fixpr_useUpgradeGuidance: 'SHORT_TERM,LONG_TERM'
