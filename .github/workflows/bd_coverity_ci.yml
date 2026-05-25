@@ -38,7 +38,6 @@ jobs:
           coverity_waitforscan: true
          ### POLICY ENFORCEMENT: Uncomment to break build on policy
           coverity_policy_view: 'Outstanding Issues' 
-
         ### PULL REQUEST COMMENTS:
           coverity_prComment_enabled: true
           github_token: ${{ secrets.BD_GITHUB_TOKEN }}  # Black Duck API token from secrets
