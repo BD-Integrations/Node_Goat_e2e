@@ -70,7 +70,7 @@ jobs:
            polaris_fixpr_maxCount: 2
 
          ### Signature scan
-           polaris_test_sca_type: "SCA-SIGNATURE"
+           #polaris_test_sca_type: "SCA-SIGNATURE"
            #polaris_test_sca_type: "SCA-PACKAGE"
            #polaris_test_sca_type: "SCA-BINARY"
            #polaris_artifactToUpload: "/Users/madhavanr/E2E/Epic/INDELIVER751&752/Test/Binary/test-extensions/dll/Newtonsoft.Json.dll"
