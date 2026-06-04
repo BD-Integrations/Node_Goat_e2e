@@ -29,7 +29,7 @@ jobs:
            
            #Github Issue Related
           
-           polaris_externalIssues_create: true
+           #polaris_externalIssues_create: true
            #polaris_externalIssues_types: "SCA,SAST"
            #polaris_externalIssues_severities: "medium,low"
            #polaris_externalIssues_groupSCAIssues: false
@@ -60,8 +60,8 @@ jobs:
            #polaris_assessment_types: "SAST"
       
           #Test Location - new resource
-           #polaris_test_sast_location: local
-           #polaris_test_sca_location: remote
+           polaris_test_sast_location: remote
+           polaris_test_sca_location: remote
            polaris_waitForScan: true
           
           ### Uncomment below configuration if Bridge diagnostic files needs to be uploaded
