@@ -33,10 +33,10 @@ jobs:
            #polaris_externalIssues_types: "SCA,SAST"
            #polaris_externalIssues_severities: "medium,low"
            #polaris_externalIssues_groupSCAIssues: false
-           polaris_externalIssues_maxCount: 2
+           #polaris_externalIssues_maxCount: 2
            #polaris_branch_name: "master"
         
-           #bridgecli_download_url: https://artifactory.tools.duckutil.net/artifactory/clops-local/integrations/bridge/binaries/bridge-cli-bundle/4.3.0rc2/bridge-cli-bundle-4.3.0rc2-macos_arm.zip
+           bridgecli_download_url: https://artifactory.tools.duckutil.net/artifactory/clops-local/integrations/bridge/binaries/bridge-cli-bundle/4.4.0rc2/bridge-cli-bundle-4.4.0rc2-macos_arm.zip
            #bridgecli_download_url: https://artifactory.tools.duckutil.net/artifactory/clops-local/integrations/bridge/binaries/bridge-cli-bundle/4.2.1rc2/bridge-cli-bundle-4.2.1rc2-win64.zip
            #bridgecli_download_url: https://artifactory.tools.duckutil.net/artifactory/clops-local/integrations/bridge/binaries/bridge-cli-bundle/4.2.1rc2/bridge-cli-bundle-4.2.1rc2-linux64.zip
            #polaris_server_url: ${{ secrets.POLARIS_PIM_SERVER_URL }}
@@ -48,8 +48,8 @@ jobs:
           #bridgecli_download_url: https://artifactory.tools.duckutil.net/artifactory/clops-local/integrations/bridge/binaries/bridge-cli-bundle/3.9.0rc8/bridge-cli-bundle-3..0rc8-macosx.zip
           
           #bridgecli_download_url: https://artifactory.tools.duckutil.net/artifactory/clops-local/integrations/bridge/binaries/bridge-cli-bundle/3.9.0rc8/bridge-cli-bundle-3.9.0rc8-linux64.zip
-           polaris_application_name: "NodeGoat_June4"
-           polaris_project_name: "NodeGoat_June4"
+           polaris_application_name: "NodeGoat_June11"
+           polaris_project_name: "NodeGoat_June1"
            #polaris_application_name: "Node_Goat_e2e_Fix_PR-APRTest-1"
            #polaris_project_name: "Node_GoatTest_Language_WithFixPR"
           #polaris_application_name: "Node_Goat_Repo_Test_Archive_Aug20"
@@ -60,14 +60,14 @@ jobs:
            #polaris_assessment_types: "SAST"
       
           #Test Location - new resource
-           polaris_test_sast_location: remote
-           polaris_test_sca_location: remote
+           #polaris_test_sast_location: remote
+           #polaris_test_sca_location: remote
            polaris_waitForScan: true
           
           ### Uncomment below configuration if Bridge diagnostic files needs to be uploaded
            include_diagnostics: true
            polaris_fixpr_enabled: true
-           polaris_fixpr_maxCount: 2
+           #polaris_fixpr_maxCount: 2
 
          ### Signature scan
            #polaris_test_sca_type: "SCA-SIGNATURE"
@@ -87,7 +87,7 @@ jobs:
           # project_source_preserveSymLinks: true
     
         ### SARIF report generation and upload to GitHub Adavanced Security Tab: Uncomment below to enable
-           polaris_reports_sarif_create: true  
+           #polaris_reports_sarif_create: true  
            #polaris_reports_sarif_groupSCAIssues: true
            #polaris_reports_sarif_issue_types: 'SCA,SAST'
            #polaris_reports_sarif_file_path: '/Users/madhavanr/GitHubTest_E2E/sarif_Path/Polris_Sarif_Reports.json' # File path (including file name) where SARIF report is created.
