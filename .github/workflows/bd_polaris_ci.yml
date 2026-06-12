@@ -27,7 +27,7 @@ jobs:
            polaris_assessment_types: "SAST,SCA"
            coverity_version: "2025.9.1"
            
-           #Github Issue Related
+         #Github Issue Related
           
            #polaris_externalIssues_create: true
            #polaris_externalIssues_types: "SCA,SAST"
