@@ -33,7 +33,7 @@ jobs:
            #polaris_externalIssues_types: "SCA,SAST"
            #polaris_externalIssues_severities: "medium,low"
            #polaris_externalIssues_groupSCAIssues: false
-           #polaris_externalIssues_maxCount: 2
+           polaris_externalIssues_maxCount: 2
            #polaris_branch_name: "master"
         
            bridgecli_download_url: https://artifactory.tools.duckutil.net/artifactory/clops-local/integrations/bridge/binaries/bridge-cli-bundle/4.5.0rc1/bridge-cli-bundle-4.5.0rc1-macos_arm.zip
@@ -48,8 +48,8 @@ jobs:
           #bridgecli_download_url: https://artifactory.tools.duckutil.net/artifactory/clops-local/integrations/bridge/binaries/bridge-cli-bundle/3.9.0rc8/bridge-cli-bundle-3..0rc8-macosx.zip
           
           #bridgecli_download_url: https://artifactory.tools.duckutil.net/artifactory/clops-local/integrations/bridge/binaries/bridge-cli-bundle/3.9.0rc8/bridge-cli-bundle-3.9.0rc8-linux64.zip
-           polaris_application_name: "NodeGoat_July13_Test01"
-           polaris_project_name: "NodeGoat_July13_Test01"
+           #polaris_application_name: "NodeGoat_July13_Test01"
+           #polaris_project_name: "NodeGoat_July13_Test01"
            #polaris_application_name: "Node_Goat_e2e_Fix_PR-APRTest-1"
            #polaris_project_name: "Node_GoatTest_Language_WithFixPR"
           #polaris_application_name: "Node_Goat_Repo_Test_Archive_Aug20"
@@ -60,8 +60,8 @@ jobs:
            #polaris_assessment_types: "SAST"
       
           #Test Location - new resource
-           polaris_test_sast_location: remote
-           polaris_test_sca_location: remote
+           polaris_test_sast_location: local
+           #polaris_test_sca_location: remote
            #polaris_waitForScan: true
           
           ### Uncomment below configuration if Bridge diagnostic files needs to be uploaded
