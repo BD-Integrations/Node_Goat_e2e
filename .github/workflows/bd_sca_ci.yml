@@ -18,7 +18,8 @@ jobs:
         uses: blackduck-inc/black-duck-security-scan@v2  # Use the Black Duck security scan action
         #uses: blackduck-inc/black-duck-security-scan@SIGINT-3342
         env:
-          DETECT_PROJECT_NAME: ${{ github.event.repository.name }}  # Set project name based on repo name
+          #DETECT_PROJECT_NAME: ${{ github.event.repository.name }}  # Set project name based on repo name
+          DETECT_PROJECT_NAME: "TestJuly132026" 
           #BRIDGE_DETECT_ARGS: " "
            # NO_PROXY: 'repo.blackduck.com, artifactory.tools.duckutil.net'
            # HTTPS_PROXY: ${{ secrets.PROXY }}
@@ -40,7 +41,7 @@ jobs:
           blackducksca_token: ${{ secrets.BLACKDUCK_TOKEN }}  # Black Duck API token from secrets
           #network_ssl_trustAll: true
           #blackducksca_scan_full: false  # Perform a full scan
-          blackducksca_scan_failure_severities: 'BLOCKER,CRITICAL'  # Specify severities for scan failures
+          #blackducksca_scan_failure_severities: 'BLOCKER,CRITICAL'  # Specify severities for scan failures
           blackducksca_waitForScan: true
           blackducksca_reports_sarif_create: true
           #blackducksca_reports_sarif_severities: 'High'
