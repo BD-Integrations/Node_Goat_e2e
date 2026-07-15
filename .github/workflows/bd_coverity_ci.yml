@@ -22,7 +22,7 @@ jobs:
           coverity_url: ${{ secrets.COVERITY_URL }}
           coverity_user: ${{ secrets.COVERITY_USER }}
           coverity_passphrase: ${{ secrets.COVERITY_PASSPHRASE }}
-          include_diagnostics: true
+          #include_diagnostics: true
           coverity_version: "2025.12.1"
           #coverity_install_directory: "/Users/madhavanr/E2E/test_path"
           #coverity_project_name: "MDN_Coverity_CNC_2026.2.10.0"
@@ -36,7 +36,7 @@ jobs:
           #coverity_stream_name:  "MDN_Local_Coverity_Aug25_SCAN1_May"
           #coverity_local: true
           
-          #coverity_waitforscan: false
+          coverity_waitforscan: false
          ### POLICY ENFORCEMENT: Uncomment to break build on policy
           coverity_policy_view: 'Outstanding Issues' 
         ### PULL REQUEST COMMENTS:
