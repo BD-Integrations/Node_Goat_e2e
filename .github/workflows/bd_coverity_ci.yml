@@ -36,7 +36,7 @@ jobs:
           #coverity_stream_name:  "MDN_Local_Coverity_Aug25_SCAN1_May"
           #coverity_local: true
           
-          coverity_waitforscan: false
+          #coverity_waitforscan: false
          ### POLICY ENFORCEMENT: Uncomment to break build on policy
           coverity_policy_view: 'Outstanding Issues' 
         ### PULL REQUEST COMMENTS:
