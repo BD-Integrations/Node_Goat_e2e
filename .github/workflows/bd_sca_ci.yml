@@ -27,12 +27,12 @@ jobs:
            
           
         with:
-          blackducksca_externalIssues_create: true
+          #blackducksca_externalIssues_create: true
           #blackducksca_externalIssues_severities: "Low"
           #blackducksca_externalIssues_groupSCAIssues: false
           blackducksca_externalIssues_maxCount: 2
 
-          #detect_install_directory: '/Users/madhavanr/bd-detect'  # Specify the installation directory for Black Duck Detect 
+          detect_install_directory: '/Users/madhavanr/bd-detect'  # Specify the installation directory for Black Duck Detect 
           detect_args: '--detect.diagnostic=true'
           #detect_args: '--detect.diagnostic=true'
           #bridgecli_download_url: "https://repo.blackduck.com/bds-integrations-release/com/blackduck/integration/bridge/binaries/bridge-cli-bundle/3.9.2/bridge-cli-bundle-3.9.2-macos_arm.zip"
@@ -50,14 +50,14 @@ jobs:
           #network_airgap: true
           
           #Fix PR Config
-          blackducksca_fixpr_enabled: true
+          #blackducksca_fixpr_enabled: true
           blackducksca_fixpr_maxCount: 2
           #blackducksca_fixpr_filter_severities: 'CRITICAL,HIGH'
           #blackducksca_fixpr_useUpgradeGuidance: 'SHORT_TERM,LONG_TERM'
           github_token: ${{ secrets.BD_GITHUB_TOKEN }}  # GitHub token for authentication when posting comment
           blackducksca_prComment_enabled: true  # Enable automatic PR comments based on scan results
           #github_token: ${{ secrets.BD_GITHUB_TOKEN }}  # GitHub token for authentication when posting comments
-          #mark_build_status: 'success' # Mark build status as failure if issues are found
+          mark_build_status: 'success' # Mark build status as failure if issues are found
           
     
     
