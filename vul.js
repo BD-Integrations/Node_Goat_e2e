@@ -65,8 +65,10 @@ app.get('/go', (req, res) => {
 app.get('/eval', (req, res) => {
   const expr = req.query.expr || '2+2';
   try {
-    // eslint-disable-next-line no-eval
-    const result = eval(expr); // Vulnerable
+    if (!/^[0-9+\-*/().\s]+$/.test(expr)) {
+      return res.status(400).send('bad expr');
+    }
+    const result = Function(`"use strict"; return (${expr});`)();
     res.send({ result });
   } catch (e) {
     res.status(400).send('bad expr');
