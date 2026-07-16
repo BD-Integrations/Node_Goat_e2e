@@ -37,8 +37,8 @@ jobs:
            #polaris_externalIssues_maxCount: 2
            #polaris_branch_name: "master"
         
-           bridgecli_download_url: https://artifactory.tools.duckutil.net/artifactory/clops-local/integrations/bridge/binaries/bridge-cli-bundle/4.5.0rc2/bridge-cli-bundle-4.5.0rc2-macos_arm.zip
-           #bridgecli_download_url: https://artifactory.tools.duckutil.net/artifactory/clops-local/integrations/bridge/binaries/bridge-cli-bundle/4.2.1rc2/bridge-cli-bundle-4.2.1rc2-win64.zip
+           #bridgecli_download_url: https://artifactory.tools.duckutil.net/artifactory/clops-local/integrations/bridge/binaries/bridge-cli-bundle/4.5.0rc2/bridge-cli-bundle-4.5.0rc2-macos_arm.zip
+           bridgecli_download_url: https://repo.blackduck.com/bds-integrations-release/com/blackduck/integration/bridge/binaries/bridge-cli-bundle/4.4.0/bridge-cli-bundle-4.4.0-macos_arm.zip
            #bridgecli_download_url: https://artifactory.tools.duckutil.net/artifactory/clops-local/integrations/bridge/binaries/bridge-cli-bundle/4.2.1rc2/bridge-cli-bundle-4.2.1rc2-linux64.zip
            #polaris_server_url: ${{ secrets.POLARIS_PIM_SERVER_URL }}
            #polaris_access_token: ${{ secrets.POLARIS_PIM_ACCESS_TOKEN }}
@@ -49,8 +49,11 @@ jobs:
           #bridgecli_download_url: https://artifactory.tools.duckutil.net/artifactory/clops-local/integrations/bridge/binaries/bridge-cli-bundle/3.9.0rc8/bridge-cli-bundle-3..0rc8-macosx.zip
           
           #bridgecli_download_url: https://artifactory.tools.duckutil.net/artifactory/clops-local/integrations/bridge/binaries/bridge-cli-bundle/3.9.0rc8/bridge-cli-bundle-3.9.0rc8-linux64.zip
-           polaris_application_name: "NodeGoat_July16_FIxPRTest-01"
-           polaris_project_name: "NodeGoat_July16_FIxPRTest-01"
+           #polaris_application_name: "NodeGoat_July16_FIxPRTest-01"
+           #polaris_project_name: "NodeGoat_July16_FIxPRTest-01"
+
+           polaris_application_name: "NodeGoat_July16_SCA-01"
+           polaris_project_name: "NodeGoat_July16_SCA-01"
 
            #polaris_application_name: "NodeGoat_July16_Container-01"
            #polaris_project_name: "NodeGoat_July16_Container-01"
