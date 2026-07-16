@@ -31,8 +31,11 @@ app.get('/user', (req, res) => {
 
 // ❌ Command Injection via child_process.exec
 app.get('/exec', (req, res) => {
-  const cmd = req.query.cmd || 'echo hello';
-  exec(cmd, (err, stdout, stderr) => {
+  const message = req.query.cmd || 'hello';
+  if (!/^[a-zA-Z0-9 ]{1,100}$/.test(message)) {
+    return res.status(400).send('invalid input');
+  }
+  exec(`echo ${JSON.stringify(message)}`, (err, stdout, stderr) => {
     if (err) return res.status(500).send(String(err));
     res.send({ stdout, stderr });
   });
