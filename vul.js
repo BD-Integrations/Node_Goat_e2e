@@ -31,9 +31,20 @@ app.get('/user', (req, res) => {
 
 // ❌ Command Injection via child_process.exec
 app.get('/exec', (req, res) => {
-  const cmd = req.query.cmd || 'echo hello';
-  exec(cmd, (err, stdout, stderr) => {
-    if (err) return res.status(500).send(String(err));
+  const { execFile } = require('child_process');
+  const allowedCommands = {
+    hello: { file: 'echo', args: ['hello'] },
+    date: { file: 'date', args: [] }
+  };
+  const action = req.query.cmd || 'hello';
+  const selected = allowedCommands[action];
+
+  if (!selected) {
+    return res.status(400).send('invalid command');
+  }
+
+  execFile(selected.file, selected.args, (err, stdout, stderr) => {
+    if (err) return res.status(500).send('command failed');
     res.send({ stdout, stderr });
   });
 });
