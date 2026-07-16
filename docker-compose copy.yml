@@ -3,6 +3,8 @@ version: "3.7"
 services:
   web:
     build: .
+    cap_drop:
+      - NET_RAW
     environment:
       NODE_ENV:
       MONGODB_URI: mongodb://mongo:27017/nodegoat
@@ -12,6 +14,8 @@ services:
 
   mongo:
     image: mongo:4.4
+    cap_drop:
+      - NET_RAW
     user: mongodb
     expose:
       - 27017
