@@ -32,8 +32,8 @@ jobs:
           coverity_url: ${{ secrets.COVERITY_CLASSIC_URL }}
           coverity_user: ${{ secrets.COVERITY_CLASSIC_USER }}
           coverity_passphrase: ${{ secrets.COVERITY_CLASSIC_PASSPHRASE }}
-          #coverity_project_name: "MDN_Local_Coverity_Aug25_SCAN1_May"
-          #coverity_stream_name:  "MDN_Local_Coverity_Aug25_SCAN1_May"
+          coverity_project_name: "MDN_Local_Coverity_July17_SCAN-1"
+          coverity_stream_name:  "MDN_Local_Coverity_July17_SCAN-1"
           coverity_local: true
       
           coverity_waitforscan: true
