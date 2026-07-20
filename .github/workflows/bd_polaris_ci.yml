@@ -77,7 +77,7 @@ jobs:
            #include_diagnostics: true
            polaris_fixpr_enabled: true
            #polaris_fixpr_filter_severities: "LOW"
-           polaris_fixpr_maxCount: 2
+           polaris_fixpr_maxCount: 20
 
          ### Signature scan
            #polaris_test_sca_type: "SCA-SIGNATURE"
