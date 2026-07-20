@@ -20,7 +20,7 @@ jobs:
         #uses: blackduck-inc/black-duck-security-scan@v2
         uses: blackduck-inc/black-duck-security-scan@v2
         #uses: blackduck-inc/black-duck-security-scan@v2.10.1
-        uses: blackduck-inc/black-duck-security-scan@main
+        #uses: blackduck-inc/black-duck-security-scan@main
         with:
            detect_args: '--detect.diagnostic=true'
            polaris_server_url: ${{secrets.POLARIS_SERVER_URL}}
