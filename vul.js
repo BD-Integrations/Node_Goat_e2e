@@ -52,7 +52,7 @@ app.get('/read', (req, res) => {
 // ❌ Reflected XSS (unsanitized output)
 app.get('/hello', (req, res) => {
   const name = req.query.name || 'world';
-  res.send(`<h1>Hello ${name}</h1>`); // Vulnerable to XSS e.g., ?name=<img src=x onerror=alert(1)>
+  res.type('text/plain').send(`Hello ${name}`);
 });
 
 // ❌ Open Redirect (unvalidated redirect target)
