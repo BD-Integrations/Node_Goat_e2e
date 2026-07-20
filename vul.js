@@ -8,6 +8,10 @@ const fs = require('fs');
 const path = require('path');
 const vm = require('vm');
 
+function isSafeArithmeticExpression(expr) {
+  return typeof expr === 'string' && /^[\d\s()+\-*/.]+$/.test(expr);
+}
+
 const app = express();
 app.use(express.urlencoded({ extended: true }));
 app.use(express.json());
@@ -64,9 +68,11 @@ app.get('/go', (req, res) => {
 // ❌ Unsafe eval
 app.get('/eval', (req, res) => {
   const expr = req.query.expr || '2+2';
+  if (!isSafeArithmeticExpression(expr)) {
+    return res.status(400).send('bad expr');
+  }
   try {
-    // eslint-disable-next-line no-eval
-    const result = eval(expr); // Vulnerable
+    const result = Function(`"use strict"; return (${expr});`)();
     res.send({ result });
   } catch (e) {
     res.status(400).send('bad expr');
@@ -75,9 +81,12 @@ app.get('/eval', (req, res) => {
 
 // ❌ Insecure sandboxing (VM with untrusted input)
 app.post('/vm', (req, res) => {
-  const code = req.body && req.body.code ? req.body.code : 'process.exit()';
+  const code = req.body && req.body.code ? req.body.code : '2+2';
+  if (!isSafeArithmeticExpression(code)) {
+    return res.status(400).send('bad code');
+  }
   try {
-    const r = vm.runInThisContext(code); // Vulnerable
+    const r = Function(`"use strict"; return (${code});`)();
     res.send({ r });
   } catch (e) {
     res.status(400).send('bad code');
