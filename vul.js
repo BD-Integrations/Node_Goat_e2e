@@ -2,7 +2,7 @@
 // DO NOT USE IN PRODUCTION.
 
 const express = require('express');
-const { exec } = require('child_process');
+const { execFile } = require('child_process');
 const crypto = require('crypto');
 const fs = require('fs');
 const path = require('path');
@@ -31,8 +31,16 @@ app.get('/user', (req, res) => {
 
 // ❌ Command Injection via child_process.exec
 app.get('/exec', (req, res) => {
-  const cmd = req.query.cmd || 'echo hello';
-  exec(cmd, (err, stdout, stderr) => {
+  const cmd = typeof req.query.cmd === 'string' && req.query.cmd.trim() ? req.query.cmd.trim() : 'echo';
+  const args = Array.isArray(req.query.args)
+    ? req.query.args.map(String)
+    : typeof req.query.args === 'string' && req.query.args.length
+      ? [req.query.args]
+      : cmd === 'echo'
+        ? ['hello']
+        : [];
+
+  execFile(cmd, args, (err, stdout, stderr) => {
     if (err) return res.status(500).send(String(err));
     res.send({ stdout, stderr });
   });
