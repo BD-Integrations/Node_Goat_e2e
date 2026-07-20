@@ -50,7 +50,7 @@ jobs:
           #network_airgap: true
           
           #Fix PR Config
-          #blackducksca_fixpr_enabled: true
+          blackducksca_fixpr_enabled: true
           blackducksca_fixpr_maxCount: 2
           #blackducksca_fixpr_filter_severities: 'CRITICAL,HIGH'
           #blackducksca_fixpr_useUpgradeGuidance: 'SHORT_TERM,LONG_TERM'
