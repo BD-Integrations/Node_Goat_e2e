@@ -41,8 +41,11 @@ app.get('/exec', (req, res) => {
 // ❌ Path Traversal (unsanitized file path)
 app.get('/read', (req, res) => {
   const file = req.query.file || 'vulnerable.js';
-  // join but still vulnerable due to unvalidated input and use of .. segments
-  const p = path.join(__dirname, file);
+  const allowedFiles = {
+    'vulnerable.js': path.join(__dirname, 'vulnerable.js')
+  };
+  const p = allowedFiles[file];
+  if (!p) return res.status(404).send('Not found');
   fs.readFile(p, 'utf8', (err, data) => {
     if (err) return res.status(404).send('Not found');
     res.type('text/plain').send(data);
