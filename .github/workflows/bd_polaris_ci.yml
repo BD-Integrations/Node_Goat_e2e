@@ -7,10 +7,10 @@ on:
   workflow_dispatch:
 jobs:
   build:  # Define a job named 'build'
-    #runs-on: [self-hosted]  # Self Hosted Runner mac
+    runs-on: [self-hosted]  # Self Hosted Runner mac
     #runs-on: [self-hosted]  # Self Hosted Runner docker linux
     #runs-on: [ubuntu-latest]
-    runs-on: [Windows]
+    #runs-on: [Windows]
     steps:  # List of steps to execute in this job
       - name: Checkout Source  # Step to check out the repository code
         uses: actions/checkout@v5 # Use the checkout action to clone the repo
@@ -18,7 +18,7 @@ jobs:
         #uses: blackduck-inc/black-duck-security-scan@v2.7.1  # Use the Black Duck security scan action
         #uses: blackduck-inc/black-duck-security-scan@SIGINT-4621
         #uses: blackduck-inc/black-duck-security-scan@v2
-        #uses: blackduck-inc/black-duck-security-scan@v2
+        uses: blackduck-inc/black-duck-security-scan@v2
         #uses: blackduck-inc/black-duck-security-scan@v2.10.1
         uses: blackduck-inc/black-duck-security-scan@main
         with:
@@ -37,8 +37,8 @@ jobs:
            #polaris_externalIssues_maxCount: 2
            #polaris_branch_name: "master"
         
-           #bridgecli_download_url: https://artifactory.tools.duckutil.net/artifactory/clops-local/integrations/bridge/binaries/bridge-cli-bundle/4.5.0rc2/bridge-cli-bundle-4.5.0rc2-win64.zip
-           bridgecli_download_url: https://artifactory.tools.duckutil.net/artifactory/clops-local/integrations/bridge/binaries/bridge-cli-bundle/4.4.0rc2/bridge-cli-bundle-4.4.0rc2-win64.zip
+           bridgecli_download_url: https://artifactory.tools.duckutil.net/artifactory/clops-local/integrations/bridge/binaries/bridge-cli-bundle/4.5.0rc3/bridge-cli-bundle-4.5.0rc3-win64.zip
+           #bridgecli_download_url: https://artifactory.tools.duckutil.net/artifactory/clops-local/integrations/bridge/binaries/bridge-cli-bundle/4.4.0rc2/bridge-cli-bundle-4.4.0rc2-win64.zip
            #bridgecli_download_url: https://artifactory.tools.duckutil.net/artifactory/clops-local/integrations/bridge/binaries/bridge-cli-bundle/4.2.1rc2/bridge-cli-bundle-4.2.1rc2-linux64.zip
            #polaris_server_url: ${{ secrets.POLARIS_PIM_SERVER_URL }}
            #polaris_access_token: ${{ secrets.POLARIS_PIM_ACCESS_TOKEN }}
@@ -75,7 +75,7 @@ jobs:
           
           ### Uncomment below configuration if Bridge diagnostic files needs to be uploaded
            #include_diagnostics: true
-           #polaris_fixpr_enabled: true
+           polaris_fixpr_enabled: true
            #polaris_fixpr_filter_severities: "LOW"
            polaris_fixpr_maxCount: 2
 
