@@ -70,7 +70,7 @@ jobs:
       
           #Test Location - new resource
            #polaris_test_sast_location: remote
-           #polaris_test_sca_location: remote
+           polaris_test_sca_location: remote
            #polaris_waitForScan: true
           
           ### Uncomment below configuration if Bridge diagnostic files needs to be uploaded
