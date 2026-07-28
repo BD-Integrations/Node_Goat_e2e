@@ -31,7 +31,7 @@ jobs:
           #blackducksca_externalIssues_groupSCAIssues: false
           blackducksca_externalIssues_maxCount: 2
 
-          detect_install_directory: '/Users/madhavanr/bd-detect'  # Specify the installation directory for Black Duck Detect 
+          #detect_install_directory: '/Users/madhavanr/bd-detect'  # Specify the installation directory for Black Duck Detect 
           detect_args: '--detect.diagnostic=true'
           #detect_args: '--detect.diagnostic=true'
           #bridgecli_download_url: "https://repo.blackduck.com/bds-integrations-release/com/blackduck/integration/bridge/binaries/bridge-cli-bundle/3.9.2/bridge-cli-bundle-3.9.2-macos_arm.zip"
@@ -46,7 +46,7 @@ jobs:
           blackducksca_reports_sarif_create: true
           blackducksca_reports_sarif_severities: 'High'
           blackducksca_upload_sarif_report: true
-          network_airgap: true
+          #network_airgap: true
           
           #Fix PR Config
           #blackducksca_fixpr_enabled: true
