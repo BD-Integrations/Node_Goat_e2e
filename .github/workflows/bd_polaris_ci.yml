@@ -82,7 +82,7 @@ jobs:
          ### Signature scan
            #polaris_test_sca_type: "SCA-SIGNATURE"
            #polaris_test_sca_type: "SCA-PACKAGE"
-           polaris_test_sca_type: "SCA-BINARY,SCA-CONTAINER"
+           polaris_test_sca_type: "SCA-CONTAINER,SCA-BINARY"
            
            #polaris_test_sca_type: "SCA-CONTAINER"
            polaris_container_name: "July21Container"
