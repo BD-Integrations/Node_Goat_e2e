@@ -52,8 +52,8 @@ jobs:
            #polaris_application_name: "NodeGoat_July16_FIxPRTest-01"
            #polaris_project_name: "NodeGoat_July16_FIxPRTest-01"
 
-           polaris_application_name: "NodeGoat_July28_SASTSCA"
-           polaris_project_name: "NodeGoat_July28_SASTSCA"
+           polaris_application_name: "NodeGoat_July28_SCA-1"
+           polaris_project_name: "NodeGoat_July28_SCA-1"
 
            #polaris_application_name: "NodeGoat_July16_Container-01"
            #polaris_project_name: "NodeGoat_July16_Container-01"
@@ -70,7 +70,7 @@ jobs:
       
           #Test Location - new resource
            #polaris_test_sast_location: remote
-           polaris_test_sca_location: remote
+           #polaris_test_sca_location: remote
            #polaris_waitForScan: true
           
           ### Uncomment below configuration if Bridge diagnostic files needs to be uploaded
@@ -87,7 +87,7 @@ jobs:
            polaris_test_sca_type: "SCA-CONTAINER"
            polaris_container_name: "July21Container"
            #polaris_artifactToUpload: "/Users/madhavanr/E2E/Epic/INDELIVER751&752/Test/Binary/test-extensions/dll/Newtonsoft.Json.dll"
-           polaris_artifactToUpload: "/Users/madhavanr/E2E/Epic/INDELIVER-744/e2e-container-test-V1.zip"
+           #polaris_artifactToUpload: "/Users/madhavanr/E2E/Epic/INDELIVER-744/e2e-container-test-V1.zip"
            #polaris_artifactToUpload: "C:\\Users\\MaksudUrRahman\\Downloads\\blackduck-binary-scan-test-package\\vulnerable-dlls-test\\test-extensions\\dll\\Newtonsoft.Json.dll"
          #async mode
            #polaris_waitForScan: false  # Used to support the async mode
