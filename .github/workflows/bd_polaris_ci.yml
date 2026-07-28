@@ -52,8 +52,8 @@ jobs:
            #polaris_application_name: "NodeGoat_July16_FIxPRTest-01"
            #polaris_project_name: "NodeGoat_July16_FIxPRTest-01"
 
-           polaris_application_name: "NodeGoat_July28_SAST_SCA-3"
-           polaris_project_name: "NodeGoat_July28_SAST_SCA-3"
+           polaris_application_name: "NodeGoat_July28_SAST_SCA-4"
+           polaris_project_name: "NodeGoat_July28_SAST_SCA-4"
 
            #polaris_application_name: "NodeGoat_July16_Container-01"
            #polaris_project_name: "NodeGoat_July16_Container-01"
@@ -69,8 +69,8 @@ jobs:
            #polaris_assessment_types: "SAST"
       
           #Test Location - new resource
-           polaris_test_sast_location: remote
-           polaris_test_sca_location: remote
+           polaris_test_sast_location: local
+           #polaris_test_sca_location: remote
            #polaris_waitForScan: true
           
           ### Uncomment below configuration if Bridge diagnostic files needs to be uploaded
