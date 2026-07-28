@@ -85,7 +85,7 @@ jobs:
            #polaris_test_sca_type: "SCA-BINARY"
            
            polaris_test_sca_type: "SCA-CONTAINER"
-           polaris_contaner_name: "July21Container"
+           polaris_container_name: "July21Container"
            #polaris_artifactToUpload: "/Users/madhavanr/E2E/Epic/INDELIVER751&752/Test/Binary/test-extensions/dll/Newtonsoft.Json.dll"
            polaris_artifactToUpload: "/Users/madhavanr/E2E/Epic/INDELIVER-744/e2e-container-test-V1.zip"
            #polaris_artifactToUpload: "C:\\Users\\MaksudUrRahman\\Downloads\\blackduck-binary-scan-test-package\\vulnerable-dlls-test\\test-extensions\\dll\\Newtonsoft.Json.dll"
