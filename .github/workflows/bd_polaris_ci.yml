@@ -69,7 +69,7 @@ jobs:
            #polaris_assessment_types: "SAST"
       
           #Test Location - new resource
-           polaris_test_sast_location: local
+           #polaris_test_sast_location: local
            #polaris_test_sca_location: remote
            #polaris_waitForScan: true
           
