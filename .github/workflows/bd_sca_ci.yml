@@ -50,10 +50,10 @@ jobs:
           #network_airgap: true
           
           #Fix PR Config
-          #blackducksca_fixpr_enabled: true
-          blackducksca_fixpr_maxCount: 2
-          #blackducksca_fixpr_filter_severities: 'CRITICAL,HIGH'
-          #blackducksca_fixpr_useUpgradeGuidance: 'SHORT_TERM,LONG_TERM'
+          blackducksca_fixpr_enabled: true
+          blackducksca_fixpr_maxCount: 1
+          blackducksca_fixpr_filter_severities: 'CRITICAL,HIGH'
+          blackducksca_fixpr_useUpgradeGuidance: 'SHORT_TERM,LONG_TERM'
           github_token: ${{ secrets.BD_GITHUB_TOKEN }}  # GitHub token for authentication when posting comment
           blackducksca_prComment_enabled: true  # Enable automatic PR comments based on scan results
           #github_token: ${{ secrets.BD_GITHUB_TOKEN }}  # GitHub token for authentication when posting comments
