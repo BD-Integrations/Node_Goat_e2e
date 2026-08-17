@@ -25,8 +25,8 @@ jobs:
           #include_diagnostics: true
           #coverity_version: "2025.12.1"
           #coverity_install_directory: "/Users/madhavanr/E2E/test_path"
-          #coverity_project_name: "MDN_Coverity_CNC_2026.2.10.0"
-          #coverity_stream_name:  "MDN_Coverity_CNC_2026-2.10.0"
+          coverity_project_name: "Aug-reproduceIssue"
+          coverity_stream_name:  "Aug-reproduceIssue"
           detect_args: '--detect.diagnostic=true'
          #Coverity Classic /Local 
           #coverity_url: ${{ secrets.COVERITY_CLASSIC_URL }}
