@@ -28,6 +28,7 @@ jobs:
           coverity_project_name: "Aug-reproduceIssue"
           coverity_stream_name:  "Aug-reproduceIssue"
           detect_args: '--detect.diagnostic=true'
+          coverity_prComment_impacts: "High, Medium, Low"
          #Coverity Classic /Local 
           #coverity_url: ${{ secrets.COVERITY_CLASSIC_URL }}
           #coverity_user: ${{ secrets.COVERITY_CLASSIC_USER }}
