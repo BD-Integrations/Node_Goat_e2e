@@ -1,0 +1,50 @@
+{
+  "data": {
+    "github": {
+      "repository": {
+        "name": "Node_Goat_e2e",
+        "owner": {
+          "name": "BD-Integrations"
+        },
+
+         "pull": {
+          "number":1598
+        },
+        "branch": {
+          "name": "PRissue"
+        }
+      },
+      "user": {
+        "token": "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"
+      }
+       
+    },
+    "coverity": {
+      "connect": {
+        "url": "https://integrations-qa.dev.cnc.duckutil.net/",
+        "user": {
+          "name": "admin",
+          "password": "C0ver1ty!"
+        },
+        "project": {
+          "name": "node_goat_mdn_01"
+        },
+        "stream": {
+          "name": "node_goat_mdn_01"
+        }
+         
+    },
+    "prComment": {
+          "enabled": true,
+          "impacts": ["critical", "high", "medium", "low"]
+      }
+  },
+  "environment": {
+      "scan": {
+        "pull": true
+      }
+    }
+}
+}
+ 
+
