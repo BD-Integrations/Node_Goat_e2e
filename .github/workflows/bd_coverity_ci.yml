@@ -29,12 +29,12 @@ jobs:
           coverity_stream_name:  "Aug-reproduceIssue1"
           detect_args: '--detect.diagnostic=true'
          #Coverity Classic /Local 
-          coverity_url: ${{ secrets.COVERITY_CLASSIC_URL }}
-          coverity_user: ${{ secrets.COVERITY_CLASSIC_USER }}
-          coverity_passphrase: ${{ secrets.COVERITY_CLASSIC_PASSPHRASE }}
-          coverity_project_name: "Bridge_CLI_6T"
-          coverity_stream_name:  "Bridge_CLI_6T"
-          coverity_local: true
+          #coverity_url: ${{ secrets.COVERITY_CLASSIC_URL }}
+          #coverity_user: ${{ secrets.COVERITY_CLASSIC_USER }}
+          #coverity_passphrase: ${{ secrets.COVERITY_CLASSIC_PASSPHRASE }}
+          #coverity_project_name: "Bridge_CLI_6T"
+          #coverity_stream_name:  "Bridge_CLI_6T"
+          #coverity_local: true
     
           coverity_waitforscan: true
          ### POLICY ENFORCEMENT: Uncomment to break build on policy
