@@ -23,7 +23,7 @@ jobs:
           coverity_user: ${{ secrets.COVERITY_USER }}
           coverity_passphrase: ${{ secrets.COVERITY_PASSPHRASE }}
           include_diagnostics: true
-          #coverity_version: "2025.12.1"
+          coverity_version: "2025.12.1"
           #coverity_install_directory: "/Users/madhavanr/E2E/test_path"
           coverity_project_name: "Bridge_CLI_6Testing"
           coverity_stream_name:  "Bridge_CLI_6Testing"
@@ -46,4 +46,4 @@ jobs:
            ### Uncomment below configuration if Bridge diagnostic files needs to be uploaded
           #include_diagnostics: true
          # Mark build status if policy violating issues are found
-         # mark_build_status: 'success'
+         mark_build_status: 'success'
