@@ -37,7 +37,7 @@ jobs:
            polaris_externalIssues_maxCount: 2
            #polaris_branch_name: "master"
         
-           #bridgecli_download_url: https://artifactory.tools.duckutil.net/artifactory/clops-local/integrations/bridge/binaries/bridge-cli-bundle/4.5.0rc3/bridge-cli-bundle-4.5.0rc3-macos_arm.zip
+           bridgecli_download_url: https://artifactory.tools.duckutil.net/artifactory/clops-local/integrations/bridge/binaries/bridge-cli-bundle/4.6.0rc3/bridge-cli-bundle-4.6.0rc3-macos_arm.zip
            #bridgecli_download_url: https://artifactory.tools.duckutil.net/artifactory/clops-local/integrations/bridge/binaries/bridge-cli-bundle/4.4.0rc2/bridge-cli-bundle-4.4.0rc2-win64.zip
            #bridgecli_download_url: https://artifactory.tools.duckutil.net/artifactory/clops-local/integrations/bridge/binaries/bridge-cli-bundle/4.2.1rc2/bridge-cli-bundle-4.2.1rc2-linux64.zip
            #polaris_server_url: ${{ secrets.POLARIS_PIM_SERVER_URL }}
@@ -52,8 +52,8 @@ jobs:
            #polaris_application_name: "NodeGoat_July16_FIxPRTest-01"
            #polaris_project_name: "NodeGoat_July16_FIxPRTest-01"
 
-           polaris_application_name: "NodeGoat_Aug_Demo_3"
-           polaris_project_name: "NodeGoat_Aug_Demo_3"
+           polaris_application_name: "NodeGoat_Aug_Demo_4"
+           polaris_project_name: "NodeGoat_Aug_Demo_4"
 
            #polaris_application_name: "NodeGoat_July16_Container-01"
            #polaris_project_name: "NodeGoat_July16_Container-01"
@@ -75,7 +75,7 @@ jobs:
           
           ### Uncomment below configuration if Bridge diagnostic files needs to be uploaded
            #include_diagnostics: true
-           #polaris_fixpr_enabled: true
+           polaris_fixpr_enabled: true
            #polaris_fixpr_filter_severities: "LOW"
            polaris_fixpr_maxCount: 2
          ### Signature scan
