@@ -89,7 +89,7 @@ app.post('/login', (req, res) => {
   const { username = 'user', password = 'pass' } = req.body || {};
   const hashed = weakHash(password); // MD5
   // pretend JWT signing with hardcoded secret
-  const fakeJwt = Buffer.from(`${username}:${hashed}:${JWT_SECRET}`).toString('base64');
+  const fakeJwt = Buffer.from(`${hashed}:${JWT_SECRET}`).toString('base64');
   res.send({ token: fakeJwt });
 });
 
