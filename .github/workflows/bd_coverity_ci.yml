@@ -35,7 +35,6 @@ jobs:
           coverity_project_name: "Bridge_CLI_6T"
           coverity_stream_name:  "Bridge_CLI_6T"
           coverity_local: true
-    
           coverity_waitforscan: true
          ### POLICY ENFORCEMENT: Uncomment to break build on policy
           coverity_policy_view: 'Outstanding Issues' 
