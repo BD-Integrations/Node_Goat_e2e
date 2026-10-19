@@ -32,7 +32,7 @@ jobs:
            #coverity_version: "2026.6.0"
            
            #Github Issue Related
-      
+    
            #polaris_externalIssues_create: true
            #polaris_externalIssues_types: "SCA,SAST"
            #polaris_externalIssues_severities: "medium,low"
