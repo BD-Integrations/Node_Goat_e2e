@@ -23,11 +23,11 @@ jobs:
         uses: blackduck-inc/black-duck-security-scan@main
         with:
            detect_args: '--detect.diagnostic=true'
-           #polaris_server_url: ${{secrets.POLARIS_SERVER_URL}}
-           #polaris_access_token: ${{secrets.POLARIS_ACCESS_TOKEN}}
+           polaris_server_url: ${{secrets.POLARIS_SERVER_URL}}
+           polaris_access_token: ${{secrets.POLARIS_ACCESS_TOKEN}}
 
-           polaris_server_url: ${{secrets.POLARIS_CDEV_SERVER_URL}}
-           polaris_access_token: ${{secrets.POLARIS_CDEV_ACCESS_TOKEN}}
+           #polaris_server_url: ${{secrets.POLARIS_CDEV_SERVER_URL}}
+           #polaris_access_token: ${{secrets.POLARIS_CDEV_ACCESS_TOKEN}}
            polaris_assessment_types: "SAST,SCA"
            #coverity_version: "2026.6.0"
            
