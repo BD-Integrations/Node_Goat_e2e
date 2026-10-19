@@ -28,7 +28,7 @@ jobs:
 
            polaris_server_url: ${{secrets.POLARIS_CDEV_SERVER_URL}}
            polaris_access_token: ${{secrets.POLARIS_CDEV_ACCESS_TOKEN}}
-           polaris_assessment_types: "SAST"
+           polaris_assessment_types: "SAST,SCA"
            #coverity_version: "2026.6.0"
            
            #Github Issue Related
@@ -80,7 +80,7 @@ jobs:
            #include_diagnostics: true
            polaris_fixpr_enabled: true
            #polaris_fixpr_filter_severities: "LOW"
-           polaris_fixpr_maxCount: 2
+           polaris_fixpr_maxCount: 10
          ### Signature scan
            #polaris_test_sca_type: "SCA-SIGNATURE"
            #polaris_test_sca_type: "SCA-PACKAGE"
