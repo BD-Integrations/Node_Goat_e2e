@@ -64,13 +64,17 @@ app.get('/go', (req, res) => {
 // ❌ Unsafe eval
 app.get('/eval', (req, res) => {
   const expr = req.query.expr || '2+2';
-  try {
-    // eslint-disable-next-line no-eval
-    const result = eval(expr); // Vulnerable
-    res.send({ result });
-  } catch (e) {
-    res.status(400).send('bad expr');
+  const allowedExpressions = {
+    '2+2': 4,
+    '1+1': 2,
+    '3*3': 9
+  };
+
+  if (!Object.prototype.hasOwnProperty.call(allowedExpressions, expr)) {
+    return res.status(400).send('bad expr');
   }
+
+  res.send({ result: allowedExpressions[expr] });
 });
 
 // ❌ Insecure sandboxing (VM with untrusted input)
