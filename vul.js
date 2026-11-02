@@ -75,9 +75,18 @@ app.get('/eval', (req, res) => {
 
 // ❌ Insecure sandboxing (VM with untrusted input)
 app.post('/vm', (req, res) => {
-  const code = req.body && req.body.code ? req.body.code : 'process.exit()';
+  const action = req.body && req.body.code ? req.body.code : 'status';
+  const allowedActions = {
+    status: 'ok',
+    noop: null,
+  };
+
+  if (!Object.prototype.hasOwnProperty.call(allowedActions, action)) {
+    return res.status(400).send('bad code');
+  }
+
   try {
-    const r = vm.runInThisContext(code); // Vulnerable
+    const r = allowedActions[action];
     res.send({ r });
   } catch (e) {
     res.status(400).send('bad code');
