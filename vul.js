@@ -87,9 +87,10 @@ app.post('/vm', (req, res) => {
 // ❌ Use of hardcoded secret + weak hash combined
 app.post('/login', (req, res) => {
   const { username = 'user', password = 'pass' } = req.body || {};
+  const safeUsername = String(username).replace(/[^A-Za-z0-9_-]/g, '');
   const hashed = weakHash(password); // MD5
   // pretend JWT signing with hardcoded secret
-  const fakeJwt = Buffer.from(`${username}:${hashed}:${JWT_SECRET}`).toString('base64');
+  const fakeJwt = Buffer.from(`${safeUsername}:${hashed}:${JWT_SECRET}`).toString('base64');
   res.send({ token: fakeJwt });
 });
 
