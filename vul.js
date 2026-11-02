@@ -7,6 +7,7 @@ const crypto = require('crypto');
 const fs = require('fs');
 const path = require('path');
 const vm = require('vm');
+const { evaluate } = require('mathjs');
 
 const app = express();
 app.use(express.urlencoded({ extended: true }));
@@ -65,8 +66,7 @@ app.get('/go', (req, res) => {
 app.get('/eval', (req, res) => {
   const expr = req.query.expr || '2+2';
   try {
-    // eslint-disable-next-line no-eval
-    const result = eval(expr); // Vulnerable
+    const result = evaluate(expr, {});
     res.send({ result });
   } catch (e) {
     res.status(400).send('bad expr');
