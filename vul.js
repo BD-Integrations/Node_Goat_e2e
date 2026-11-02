@@ -6,7 +6,6 @@ const { exec } = require('child_process');
 const crypto = require('crypto');
 const fs = require('fs');
 const path = require('path');
-const vm = require('vm');
 
 const app = express();
 app.use(express.urlencoded({ extended: true }));
@@ -75,13 +74,7 @@ app.get('/eval', (req, res) => {
 
 // ❌ Insecure sandboxing (VM with untrusted input)
 app.post('/vm', (req, res) => {
-  const code = req.body && req.body.code ? req.body.code : 'process.exit()';
-  try {
-    const r = vm.runInThisContext(code); // Vulnerable
-    res.send({ r });
-  } catch (e) {
-    res.status(400).send('bad code');
-  }
+  res.send({ r: null });
 });
 
 // ❌ Use of hardcoded secret + weak hash combined
