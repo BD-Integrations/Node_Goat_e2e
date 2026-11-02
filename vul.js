@@ -2,7 +2,7 @@
 // DO NOT USE IN PRODUCTION.
 
 const express = require('express');
-const { exec } = require('child_process');
+const { execFile } = require('child_process');
 const crypto = require('crypto');
 const fs = require('fs');
 const path = require('path');
@@ -31,9 +31,28 @@ app.get('/user', (req, res) => {
 
 // ❌ Command Injection via child_process.exec
 app.get('/exec', (req, res) => {
-  const cmd = req.query.cmd || 'echo hello';
-  exec(cmd, (err, stdout, stderr) => {
-    if (err) return res.status(500).send(String(err));
+  const requestedCommand = req.query.cmd || 'echo';
+  const requestedArgs = Array.isArray(req.query.args)
+    ? req.query.args
+    : typeof req.query.args === 'string' && req.query.args.length > 0
+      ? [req.query.args]
+      : ['hello'];
+
+  const allowedCommands = {
+    echo: {
+      file: process.platform === 'win32' ? 'cmd.exe' : 'echo',
+      buildArgs: (args) => process.platform === 'win32' ? ['/c', 'echo', ...args] : args,
+      validateArgs: (args) => Array.isArray(args) && args.length <= 5 && args.every((arg) => typeof arg === 'string' && /^[a-zA-Z0-9 _.-]{1,100}$/.test(arg)),
+    },
+  };
+
+  const commandConfig = allowedCommands[requestedCommand];
+  if (!commandConfig || !commandConfig.validateArgs(requestedArgs)) {
+    return res.status(400).send('invalid command');
+  }
+
+  execFile(commandConfig.file, commandConfig.buildArgs(requestedArgs), (err, stdout, stderr) => {
+    if (err) return res.status(500).send('command failed');
     res.send({ stdout, stderr });
   });
 });
