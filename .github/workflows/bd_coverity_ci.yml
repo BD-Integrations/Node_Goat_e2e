@@ -35,7 +35,7 @@ jobs:
           #coverity_project_name: "SCM2.12_6TT"
           #coverity_stream_name:  "SCM2.12_6TT"
           #coverity_local: true
-          coverity_waitforscan: false
+          coverity_waitforscan: true
          ### POLICY ENFORCEMENT: Uncomment to break build on policy
           coverity_policy_view: 'Outstanding Issues' 
         ### PULL REQUEST COMMENTS:
