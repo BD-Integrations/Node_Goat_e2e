@@ -86,7 +86,7 @@ jobs:
            #polaris_test_sca_type: "SCA-CONTAINER,SCA-BINARY"
         
            polaris_test_sca_type: "SCA-CONTAINER"
-           #polaris_container_name: "Demo-Container-2"
+           polaris_container_name: "Demo-Container-2.12"
            polaris_artifactToUpload: "/Users/madhavanr/E2E/Epic/INDELIVER-744/e2e-container-test-V1.zip"
            #polaris_artifactToUpload: "/Users/madhavanr/E2E/Epic/INDELIVER751&752/Test/Binary/test-extensions/dll/Newtonsoft.Json.dll"
            
