@@ -71,8 +71,8 @@ jobs:
            #polaris_assessment_types: "SAST"
       
           #Test Location - new resource
-           polaris_test_sast_location: remote
-           polaris_test_sca_location: remote
+           #polaris_test_sast_location: remote
+           #polaris_test_sca_location: remote
            #polaris_waitForScan: true
           
           ### Uncomment below configuration if Bridge diagnostic files needs to be uploaded
@@ -85,9 +85,9 @@ jobs:
            #polaris_test_sca_type: "SCA-PACKAGE"
            #polaris_test_sca_type: "SCA-CONTAINER,SCA-BINARY"
         
-           #polaris_test_sca_type: "SCA-CONTAINER"
+           polaris_test_sca_type: "SCA-CONTAINER"
            #polaris_container_name: "Demo-Container-2"
-           #polaris_artifactToUpload: "/Users/madhavanr/E2E/Epic/INDELIVER-744/e2e-container-test-V1.zip"
+           polaris_artifactToUpload: "/Users/madhavanr/E2E/Epic/INDELIVER-744/e2e-container-test-V1.zip"
            #polaris_artifactToUpload: "/Users/madhavanr/E2E/Epic/INDELIVER751&752/Test/Binary/test-extensions/dll/Newtonsoft.Json.dll"
            
            #polaris_artifactToUpload: "/Users/madhavanr/E2E/Epic/INDELIVER-744/e2e-container-test-V11.zip"
