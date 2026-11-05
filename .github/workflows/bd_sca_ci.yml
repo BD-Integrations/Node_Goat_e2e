@@ -39,7 +39,7 @@ jobs:
           blackduck_waitForScan: true
           
           # Fix PR Configuration
-          blackduck_fixpr_enabled: false
+          blackduck_fixpr_enabled: true
           blackduck_fixpr_maxCount: 2
           blackduck_fixpr_createSinglePR: false
           blackduck_fixpr_filter_severities: 'CRITICAL,HIGH'
