@@ -1,43 +1,75 @@
-name: Integrations Scan
+name: Blackduck SCA Scan - OLD DEPRECATED PARAMETERS (Complete)
+# WARNING: These parameters are REMOVED in Bridge CLI v4.0
+# This workflow is for validation/testing purposes only
 on:
-  push:  # Trigger the workflow on push events
-    branches: [main, master, develop, stage, release]  # Specify branches to trigger on push
-  pull_request:  # Trigger the workflow on pull request events
-    branches: [main, master, develop, stage, release]  # Specify branches to trigger on PR
-  workflow_dispatch:
+  push:
+    branches: [main, master, develop, stage, release]
+  pull_request:
+    branches: [main, master, develop, stage, release]
 jobs:
-  build:  # Define a job named 'build'
-    #runs-on: [sh_mac_mdn]  # Specify the runner to execute the job
-    runs-on: [sh_mac_mdn_arm]
-    steps:  # List of steps to execute in this job
-      - name: Checkout Source  # Step to check out the repository code
-        uses: actions/checkout@v4  # Use the checkout action to clone the repo
-      - name: Black Duck Action # Step for running a full Black Duck scan
-        id: black-duck-full-scan  # Unique ID for this step
-        uses: blackduck-inc/black-duck-security-scan@v2  # Use the Black Duck security scan action
+  build:
+    runs-on: [self-hosted]
+    steps:
+      - name: Checkout Source
+        uses: actions/checkout@v5
+      - name: Black Duck SCA Scan with OLD Deprecated Parameters
+        id: black-duck-scan-old
+        uses: blackduck-inc/black-duck-security-scan@v2.12.0
         env:
-          DETECT_PROJECT_NAME: ${{ github.event.repository.name }}  # Set project name based on repo name
+          DETECT_PROJECT_NAME: ${{ github.event.repository.name }}
         with:
-          #detect_install_directory: '/Users/madhavanr/bd-detect'  # Specify the installation directory for Black Duck Detect 
-          blackducksca_url: ${{ vars.BLACKDUCK_URL }}  # Black Duck server URL from environment variables
-          blackducksca_token: ${{ secrets.BLACKDUCK_TOKEN }}  # Black Duck API token from secrets
-          blackducksca_scan_full: true  # Perform a full scan
-          #blackducksca_scan_failure_severities: 'BLOCKER,CRITICAL'  # Specify severities for scan failuress
-          #Fix PR Config
-          # blackducksca_fixpr_enabled: true
-          # blackducksca_fixpr_maxCount: 1
-          # blackducksca_fixpr_filter_severities: 'CRITICAL,HIGH'
-          # blackducksca_fixpr_useUpgradeGuidance: 'SHORT_TERM,LONG_TERM'
-          # github_token: ${{ secrets.BD_GITHUB_TOKEN }}  # GitHub token for authentication when posting comment
-          blackducksca_prComment_enabled: true  # Enable automatic PR comments based on scan results
-          github_token: ${{ secrets.BD_GITHUB_TOKEN }}  # GitHub token for authentication when posting comments
-          #mark_build_status: 'success' # Mark build status as failure if issues are found
+          # ============================================================
+          # PHASE 1 DEPRECATED PARAMETERS (Removed in Bridge CLI v4.0)
+          # ============================================================
           
-
+          # Core Black Duck Configuration
+          blackduck_url: ${{ vars.BLACKDUCK_URL }}
+          blackduck_token: ${{ secrets.BLACKDUCK_TOKEN }}
           
+          # Detect Installation and Configuration
+          blackduck_install_directory: '/tmp/blackduck-detect'
+          blackduck_args: '--detect.diagnostic=true --detect.timeout=300'
+          blackduck_config_path: './blackduck-config.yml'
+          blackduck_execution_path: '/tmp/blackduck-execution'
+          blackduck_search_depth: 3
           
+          # Scan Configuration
+          blackduck_scan_full: true
+          blackduck_scan_failure_severities: 'BLOCKER,CRITICAL'
+          blackduck_waitForScan: true
           
+          # Fix PR Configuration
+          blackduck_fixpr_enabled: false
+          blackduck_fixpr_maxCount: 2
+          blackduck_fixpr_createSinglePR: false
+          blackduck_fixpr_filter_severities: 'CRITICAL,HIGH'
+          blackduck_fixpr_useUpgradeGuidance: 'SHORT_TERM,LONG_TERM'
           
-    
-    
+          # PR Comment Configuration
+          blackduck_prComment_enabled: true
+          github_token: ${{ secrets.BD_GITHUB_TOKEN }}
           
+          # SARIF Report Configuration
+          blackduck_reports_sarif_create: true
+          blackduck_reports_sarif_file_path: './blackduck-results.sarif'
+          blackduck_reports_sarif_severities: 'CRITICAL,HIGH,MEDIUM'
+          blackduck_reports_sarif_groupSCAIssues: true
+          blackduck_upload_sarif_report: true
+          
+          # Policy Badges
+          blackduck_policy_badges_create: true
+          blackduck_policy_badges_maxCount: 3
+          
+          # Bridge CLI Configuration
+          synopsys_bridge_install_directory: '/tmp/synopsys-bridge'
+          synopsys_bridge_download_url: 'https://repo.blackduck.com/bds-integrations-release/com/blackduck/integration/bridge/binaries/bridge-cli-bundle/4.6.0/bridge-cli-bundle-4.6.0-macos_arm.zip'
+          synopsys_bridge_download_version: '4.6.0'
+          
+          # Network Configuration
+          bridge_network_airgap: false
+          
+          # Coverity Version (if using Coverity)
+          # bridge_coverity_version: '2023.6.0'
+          
+          # Additional Settings
+          include_diagnostics: true
