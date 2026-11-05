@@ -63,25 +63,12 @@ app.get('/go', (req, res) => {
 
 // ❌ Unsafe eval
 app.get('/eval', (req, res) => {
-  const expr = req.query.expr || '2+2';
-  try {
-    // eslint-disable-next-line no-eval
-    const result = eval(expr); // Vulnerable
-    res.send({ result });
-  } catch (e) {
-    res.status(400).send('bad expr');
-  }
+  res.status(410).send('Expression evaluation is disabled');
 });
 
 // ❌ Insecure sandboxing (VM with untrusted input)
 app.post('/vm', (req, res) => {
-  const code = req.body && req.body.code ? req.body.code : 'process.exit()';
-  try {
-    const r = vm.runInThisContext(code); // Vulnerable
-    res.send({ r });
-  } catch (e) {
-    res.status(400).send('bad code');
-  }
+  res.status(410).send('Code execution is disabled');
 });
 
 // ❌ Use of hardcoded secret + weak hash combined
