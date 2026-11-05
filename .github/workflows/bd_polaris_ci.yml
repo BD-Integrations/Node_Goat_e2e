@@ -57,9 +57,9 @@ jobs:
            #polaris_application_name: "NodeGoat_SEP_Demo_2026-1"
            #polaris_project_name: "NodeGoat_SEP_Demo_2026-1"
 
-           polaris_application_name: "NodeGoat_July16_Container-01"
-           polaris_project_name: "NodeGoat_July16_Container-01"
-           polaris_container_name: "NodegoateE2E_Container_01"
+           #polaris_application_name: "NodeGoat_July16_Container-01"
+           #polaris_project_name: "NodeGoat_July16_Container-01"
+           #polaris_container_name: "NodegoateE2E_Container_01"
            
            #polaris_application_name: "Node_Goat_e2e_Fix_PR-APRTest-1"
            #polaris_project_name: "Node_GoatTest_Language_WithFixPR"
