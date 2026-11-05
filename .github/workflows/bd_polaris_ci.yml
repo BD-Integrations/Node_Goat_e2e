@@ -54,12 +54,12 @@ jobs:
            #polaris_application_name: "NodeGoat_July16_FIxPRTest-01"
            #polaris_project_name: "NodeGoat_July16_FIxPRTest-01"
 
-           polaris_application_name: "NodeGoat_SEP_Demo_2026-1"
-           polaris_project_name: "NodeGoat_SEP_Demo_2026-1"
+           #polaris_application_name: "NodeGoat_SEP_Demo_2026-1"
+           #polaris_project_name: "NodeGoat_SEP_Demo_2026-1"
 
-           #polaris_application_name: "NodeGoat_July16_Container-01"
-           #polaris_project_name: "NodeGoat_July16_Container-01"
-           #polaris_container_name: "NodegoateE2E_Container_01"
+           polaris_application_name: "NodeGoat_July16_Container-01"
+           polaris_project_name: "NodeGoat_July16_Container-01"
+           polaris_container_name: "NodegoateE2E_Container_01"
            
            #polaris_application_name: "Node_Goat_e2e_Fix_PR-APRTest-1"
            #polaris_project_name: "Node_GoatTest_Language_WithFixPR"
@@ -81,13 +81,13 @@ jobs:
            #polaris_fixpr_filter_severities: "LOW"
            #polaris_fixpr_maxCount: 2
          ### Signature scan
-           polaris_test_sca_type: "SCA-SIGNATURE"
+           #polaris_test_sca_type: "SCA-SIGNATURE"
            #polaris_test_sca_type: "SCA-PACKAGE"
            #polaris_test_sca_type: "SCA-CONTAINER,SCA-BINARY"
         
-           #polaris_test_sca_type: "SCA-CONTAINER"
+           polaris_test_sca_type: "SCA-CONTAINER"
            #polaris_container_name: "Demo-Container-2.12"
-           #polaris_artifactToUpload: "/Users/madhavanr/E2E/Epic/INDELIVER-744/e2e-container-test-V1.zip"
+           polaris_artifactToUpload: "/Users/madhavanr/E2E/Epic/INDELIVER-744/e2e-container-test-V1.zip"
            #polaris_artifactToUpload: "/Users/madhavanr/E2E/Epic/INDELIVER751&752/Test/Binary/test-extensions/dll/Newtonsoft.Json.dll"
            
            #polaris_artifactToUpload: "/Users/madhavanr/E2E/Epic/INDELIVER-744/e2e-container-test-V11.zip"
