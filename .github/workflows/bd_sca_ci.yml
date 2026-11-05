@@ -23,7 +23,7 @@ jobs:
           # ============================================================
           
           # Core Black Duck Configuration
-          blackduck_url: ${{ vars.BLACKDUCK_URL }}
+          blackducksca_url: ${{ vars.BLACKDUCK_URL }}
           blackduck_token: ${{ secrets.BLACKDUCK_TOKEN }}
           
           # Detect Installation and Configuration
