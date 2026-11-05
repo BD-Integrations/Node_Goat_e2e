@@ -24,7 +24,7 @@ jobs:
           
           # Core Black Duck Configuration
           blackducksca_url: ${{ vars.BLACKDUCK_URL }}
-          blackduck_token: ${{ secrets.BLACKDUCK_TOKEN }}
+          blackducksca_token: ${{ secrets.BLACKDUCK_TOKEN }}
           
           # Detect Installation and Configuration
           blackduck_install_directory: '/tmp/blackduck-detect'
