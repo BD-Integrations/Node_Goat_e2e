@@ -1,4 +1,4 @@
-name: Blackduck SCA Scan - OLD DEPRECATED PARAMETERS (Complete)
+name: Blackduck SCA Scan
 # WARNING: These parameters are REMOVED in Bridge CLI v4.0
 # This workflow is for validation/testing purposes only
 on:
