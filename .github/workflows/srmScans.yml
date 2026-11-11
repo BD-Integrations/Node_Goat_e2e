@@ -23,8 +23,7 @@ jobs:
           include_diagnostics: true
           ### Mark build status if policy violating issues are found
           # mark_build_status: 'success'
-          detect_search_depth: 
-
+          #detect_search_depth:
           
           ### Uncomment below configuration to add custom logic based on return status
           # - name: cmdLine
