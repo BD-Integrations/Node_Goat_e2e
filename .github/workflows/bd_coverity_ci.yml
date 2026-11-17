@@ -28,6 +28,7 @@ jobs:
           #overity_project_name: "Bridge_CLI_6Testing-1"
           #coverity_stream_name:  "Bridge_CLI_6Testing-1"
           detect_args: '--detect.diagnostic=true'
+          
          #Coverity Classic /Local 
           #coverity_url: ${{ secrets.COVERITY_CLASSIC_URL }}
           #coverity_user: ${{ secrets.COVERITY_CLASSIC_USER }}
