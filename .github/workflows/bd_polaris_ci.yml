@@ -28,11 +28,11 @@ jobs:
            #polaris_server_url: ${{secrets.POLARIS_CDEV_SERVER_URL}}
            #polaris_access_token: ${{secrets.POLARIS_CDEV_ACCESS_TOKEN}}
            polaris_assessment_types: "SAST,SCA"
-           coverity_version: "2026.9.0"
+           #coverity_version: "2026.9.0"
            
            #Github Issue Related
 
-           polaris_externalIssues_create: true
+           #polaris_externalIssues_create: true
            #polaris_externalIssues_types: "SCA,SAST"
            #polaris_externalIssues_severities: "medium,low"
            #polaris_externalIssues_groupSCAIssues: false
@@ -71,13 +71,13 @@ jobs:
            #polaris_assessment_types: "SAST"
       
           #Test Location - new resource
-           #polaris_test_sast_location: remote
-           #polaris_test_sca_location: remote
+           polaris_test_sast_location: remote
+           polaris_test_sca_location: remote
            #polaris_waitForScan: true
           
           ### Uncomment below configuration if Bridge diagnostic files needs to be uploaded
            #include_diagnostics: true
-           polaris_fixpr_enabled: true
+           #polaris_fixpr_enabled: true
            polaris_fixpr_filter_issueTypes: "SAST"
            #polaris_fixpr_filter_severities: "LOW"
            polaris_fixpr_maxCount: 2
@@ -104,7 +104,7 @@ jobs:
            #project_source_archive: "/Users/madhavanr/GitHubTest_E2E/Repos/Node_Goat_e2e.zip"
           # project_source_preserveSymLinks: true
         ### SARIF report generation and upload to GitHub Adavanced Security Tab: Uncomment below to enable
-           polaris_reports_sarif_create: true  
+           #polaris_reports_sarif_create: true  
            #polaris_reports_sarif_groupSCAIssues: true
            #polaris_reports_sarif_issue_types: 'SCA,SAST'
            #polaris_reports_sarif_file_path: '/Users/madhavanr/GitHubTest_E2E/sarif_Path/Polris_Sarif_Reports.json' # File path (including file name) where SARIF report is created.
