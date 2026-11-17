@@ -24,8 +24,8 @@ jobs:
           coverity_passphrase: ${{ secrets.COVERITY_PASSPHRASE }}
           include_diagnostics: true
           #coverity_version: "2025.12.1"
-          #coverity_install_directory: "/Users/madhavanr/E2E/testNew"
-          #overity_project_name: "Bridge_CLI_6Testing-1"
+          coverity_install_directory: "/Users/madhavanr/E2E/testNew"
+          coverity_project_name: "Bridge_CLI_6Testing-1"
           #coverity_stream_name:  "Bridge_CLI_6Testing-1"
           detect_args: '--detect.diagnostic=true'
           
@@ -41,6 +41,7 @@ jobs:
           coverity_policy_view: 'Outstanding Issues' 
         ### PULL REQUEST COMMENTS:
           coverity_prComment_enabled: true
+          overity_prComment_impacts: 'High,Medium,Low,Audit'
           github_token: ${{ secrets.BD_GITHUB_TOKEN }}  # Black Duck API token from secrets
   
            ### Uncomment below configuration if Bridge diagnostic files needs to be uploaded
