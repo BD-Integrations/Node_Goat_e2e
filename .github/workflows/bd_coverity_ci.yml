@@ -23,8 +23,8 @@ jobs:
           coverity_user: ${{ secrets.COVERITY_USER }}
           coverity_passphrase: ${{ secrets.COVERITY_PASSPHRASE }}
           include_diagnostics: true
-          coverity_version: "2025.12.1"
-          #coverity_install_directory: "/Users/madhavanr/E2E/test_path"
+          #coverity_version: "2025.12.1"
+          coverity_install_directory: "/Users/madhavanr/E2E/test_path"
           #overity_project_name: "Bridge_CLI_6Testing-1"
           #coverity_stream_name:  "Bridge_CLI_6Testing-1"
           detect_args: '--detect.diagnostic=true'
