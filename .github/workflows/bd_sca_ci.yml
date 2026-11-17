@@ -44,14 +44,14 @@ jobs:
           #blackducksca_scan_full: false  # Perform a full scan
           #blackducksca_scan_failure_severities: 'BLOCKER,CRITICAL'  # Specify severities for scan failures
           include_diagnostics: true
-          blackducksca_waitForScan: false
+          #blackducksca_waitForScan: false
           blackducksca_reports_sarif_create: true
           blackducksca_reports_sarif_severities: 'High'
          # blackducksca_upload_sarif_report: true
           #network_airgap: true
         
           #Fix PR Config
-          #blackducksca_fixpr_enabled: true
+          blackducksca_fixpr_enabled: true
           blackducksca_fixpr_maxCount: 1
           #blackducksca_fixpr_filter_severities: 'CRITICAL,HIGH'
           #blackducksca_fixpr_useUpgradeGuidance: 'SHORT_TERM,LONG_TERM'
