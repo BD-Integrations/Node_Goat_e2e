@@ -76,7 +76,7 @@ jobs:
            #polaris_waitForScan: true
           
           ### Uncomment below configuration if Bridge diagnostic files needs to be uploaded
-           #include_diagnostics: true
+           include_diagnostics: true
            #polaris_fixpr_enabled: true
            #polaris_fixpr_filter_issueTypes: "SAST"
            #polaris_fixpr_filter_severities: "LOW"
@@ -118,7 +118,7 @@ jobs:
            
                 ### Mark build status if policy violating issues are found
         # Rapid Scans
-           polaris_test_sast_Type: 'SAST_RAPID'   
+           #polaris_test_sast_Type: 'SAST_RAPID'   
            #polaris_test_sast_Type: 'SAST_FULL'      
            mark_build_status: 'success'
            
