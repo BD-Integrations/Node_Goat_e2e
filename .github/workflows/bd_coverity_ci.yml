@@ -17,7 +17,7 @@ jobs:
         #uses: blackduck-inc/black-duck-security-scan@v2.12.0
         uses: blackduck-inc/black-duck-security-scan@v2
         with:
-          bridgecli_download_url: https://artifactory.tools.duckutil.net/artifactory/clops-local/integrations/bridge/binaries/bridge-cli-bundle/4.6.1rc1/bridge-cli-bundle-4.6.1rc1-macos_arm.zip
+          #bridgecli_download_url: https://artifactory.tools.duckutil.net/artifactory/clops-local/integrations/bridge/binaries/bridge-cli-bundle/4.6.1rc1/bridge-cli-bundle-4.6.1rc1-macos_arm.zip
           #Scanning Reqiured Fileds ** CNC/Thin client
           coverity_url: ${{ secrets.COVERITY_URL }}
           coverity_user: ${{ secrets.COVERITY_USER }}
@@ -36,7 +36,7 @@ jobs:
           #coverity_project_name: "SCM2.12_6TTT"
           #coverity_stream_name:  "SCM2.12_6TTT"
           #coverity_local: true
-          coverity_waitforscan: false
+          coverity_waitforscan: true
          ### POLICY ENFORCEMENT: Uncomment to break build on policy
           coverity_policy_view: 'Outstanding Issues' 
         ### PULL REQUEST COMMENTS:
