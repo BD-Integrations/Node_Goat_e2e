@@ -1,75 +1,69 @@
+# This is a basic workflow to help you get started with Actions
+
 name: Integrations Scan
-# WARNING: These parameters are REMOVED in Bridge CLI v4.0
-# This workflow is for validation/testing purposes only
+
+# Controls when the workflow will run
 on:
+  # Triggers the workflow on push or pull request events but only for the "master" branch
   push:
-    branches: [main, master, develop, stage, release]
+    branches: [ master-branch-automation1796018821103 ]
   pull_request:
-    branches: [main, master, develop, stage, release]
+    branches: [ master-branch-automation1796018821103 ]
+
+  # Allows you to run this workflow manually from the Actions tab
+  workflow_dispatch:
+
+# A workflow run is made up of one or more jobs that can run sequentially or in parallel
 jobs:
+  # This workflow contains a single job called "build"
   build:
-    runs-on: [self-hosted]
+    # The type of runner that the job will run on
+    runs-on:
+      self-hosted
+#      group: self-hosted
+
+    env:
+      DETECT_PROJECT_NAME: ${{ github.event.repository.name }}
+
+    # Steps represent a sequence of tasks that will be executed as part of the job
     steps:
+      # Checks-out your repository under $GITHUB_WORKSPACE, so your job can access it
       - name: Checkout Source
-        uses: actions/checkout@v5
-      - name: Black Duck SCA Scan with OLD Deprecated Parameters
-        id: black-duck-scan-old
-        uses: blackduck-inc/black-duck-security-scan@v2.12.0
-        env:
-          DETECT_PROJECT_NAME: ${{ github.event.repository.name }}
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
         with:
-          # ============================================================
-          # PHASE 1 DEPRECATED PARAMETERS (Removed in Bridge CLI v4.0)
-          # ============================================================
-          
-          # Core Black Duck Configuration
-          blackduck_url: ${{ vars.BLACKDUCK_URL }}
-          blackduck_token: ${{ secrets.BLACKDUCK_TOKEN }}
-          
-          # Detect Installation and Configuration
-          blackduck_install_directory: '/tmp/blackduck-detect'
-          blackduck_args: '--detect.diagnostic=true --detect.timeout=300'
-          blackduck_config_path: './blackduck-config.yml'
-          blackduck_execution_path: '/tmp/blackduck-execution'
-          blackduck_search_depth: 3
-          
-          # Scan Configuration
-          blackduck_scan_full: true
-          blackduck_scan_failure_severities: 'BLOCKER,CRITICAL'
-          blackduck_waitForScan: true
-          
-          # Fix PR Configuration
-          blackduck_fixpr_enabled: false
-          blackduck_fixpr_maxCount: 2
-          blackduck_fixpr_createSinglePR: false
-          blackduck_fixpr_filter_severities: 'CRITICAL,HIGH'
-          blackduck_fixpr_useUpgradeGuidance: 'SHORT_TERM,LONG_TERM'
-          
-          # PR Comment Configuration
-          blackduck_prComment_enabled: true
-          github_token: ${{ secrets.BD_GITHUB_TOKEN }}
-          
-          # SARIF Report Configuration
-          blackduck_reports_sarif_create: true
-          blackduck_reports_sarif_file_path: './blackduck-results.sarif'
-          blackduck_reports_sarif_severities: 'CRITICAL,HIGH,MEDIUM'
-          blackduck_reports_sarif_groupSCAIssues: true
-          blackduck_upload_sarif_report: true
-          
-          # Policy Badges
-          blackduck_policy_badges_create: true
-          blackduck_policy_badges_maxCount: 3
-          
-          # Bridge CLI Configuration
-          synopsys_bridge_install_directory: '/tmp/synopsys-bridge'
-          synopsys_bridge_download_url: 'https://repo.blackduck.com/bds-integrations-release/com/blackduck/integration/bridge/binaries/bridge-cli-bundle/4.6.0/bridge-cli-bundle-4.6.0-macos_arm.zip'
-          synopsys_bridge_download_version: '4.6.0'
-          
-          # Network Configuration
-          bridge_network_airgap: false
-          
-          # Coverity Version (if using Coverity)
-          # bridge_coverity_version: '2023.6.0'
-          
-          # Additional Settings
-          include_diagnostics: true
+          node-version: '18'
+
+      - name: Install dependencies
+        run: |
+          npm install
+          npm install
+
+      - name: install java
+        if: runner.os == 'Windows'
+        uses: actions/setup-java@v3
+        with:
+          distribution: temurin
+          java-version: 11
+
+      - name: Black Duck Full Scan
+        if: ${{ github.event_name != 'pull_request' }}
+        uses: blackduck-inc/black-duck-security-scan@v2.12.0
+        with:
+          blackducksca_token: ${{secrets.BLACKDUCKSCA_TOKEN}}
+          blackducksca_url: ${{secrets.BLACKDUCKSCA_URL}}
+          blackducksca_scan_full: true
+          github_token: ${{secrets.GIT_PAT_TOKEN}}
+
+      - name: Black Duck Action
+        if: ${{ github.event_name == 'pull_request' }}
+        uses: blackduck-inc/black-duck-security-scan@v2.12.0
+        with:
+          blackducksca_token: ${{secrets.BLACKDUCKSCA_TOKEN}}
+          blackducksca_url: ${{secrets.BLACKDUCKSCA_URL}}
+          blackducksca_scan_full: false
+          blackducksca_prComment_enabled: true
+          blackducksca_waitForScan: true
+          github_token: ${{secrets.GIT_PAT_TOKEN}}
