@@ -26,7 +26,7 @@ jobs:
            # HTTPS_PROXY: ${{ secrets.PROXY }}
           
         with:
-          #blackducksca_externalIssues_create: true
+          blackducksca_externalIssues_create: true
           #blackducksca_externalIssues_severities: "Low"
           #blackducksca_externalIssues_groupSCAIssues: false
           blackducksca_externalIssues_maxCount: 2
@@ -38,7 +38,7 @@ jobs:
           #bridgecli_download_url: https://artifactory.tools.duckutil.net/artifactory/clops-local/integrations/bridge/binaries/bridge-cli-bundle/4.6.1rc1/bridge-cli-bundle-4.6.1rc1-macos_arm.zip  
           #bridgecli_download_url: "https://artifactory.tools.duckutil.net/artifactory/clops-local/integrations/bridge/binaries/bridge-cli-bundle/3.10.1rc3//bridge-cli-bundle-3.10.1rc3-macos_arm.zip"
           blackducksca_url: ${{ vars.BLACKDUCK_URL }}  # Black Duck server URL from environment variables
-          blackducksca_token: ${{ secrets.BLACKDUCK_TOKEN }}  # Black Duck API token from secrets
+          blackducksca_token: ${{ secrets.BD_TOKEN_PERSONAL }}  # Black Duck API token from secrets
           #blackducksca_reports_sarif_file_path: '/Users/madhavanr/bd-sarif/eport.sarif.json'
           #network_ssl_trustAll: true
           #blackducksca_scan_full: false  # Perform a full scan
