@@ -32,7 +32,7 @@ jobs:
            
            #Github Issue Related
 
-           #polaris_externalIssues_create: true
+           polaris_externalIssues_create: true
            #polaris_externalIssues_types: "SCA,SAST"
            #polaris_externalIssues_severities: "medium,low"
            #polaris_externalIssues_groupSCAIssues: false
@@ -54,8 +54,8 @@ jobs:
            #polaris_application_name: "NodeGoat_July16_FIxPRTest-01"
            #polaris_project_name: "NodeGoat_July16_FIxPRTest-01"
 
-           polaris_application_name: "NodeGoat_SEP_Demo_2026-Smoke"
-           polaris_project_name: "NodeGoat_SEP_Demo_2026-Smoke"
+           polaris_application_name: "NodeGoat_SEP_Demo_2026-FG"
+           polaris_project_name: "NodeGoat_SEP_Demo_2026-Smoke-FG"
 
            #polaris_application_name: "NodeGoat_July16_Container-01"
            #polaris_project_name: "NodeGoat_July16_Container-01"
@@ -77,7 +77,7 @@ jobs:
           
           ### Uncomment below configuration if Bridge diagnostic files needs to be uploaded
            include_diagnostics: true
-           #polaris_fixpr_enabled: true
+           polaris_fixpr_enabled: true
            #polaris_fixpr_filter_issueTypes: "SAST"
            #polaris_fixpr_filter_severities: "LOW"
            polaris_fixpr_maxCount: 2
@@ -104,7 +104,7 @@ jobs:
            #project_source_archive: "/Users/madhavanr/GitHubTest_E2E/Repos/Node_Goat_e2e.zip"
           # project_source_preserveSymLinks: true
         ### SARIF report generation and upload to GitHub Adavanced Security Tab: Uncomment below to enable
-           #polaris_reports_sarif_create: true  
+           polaris_reports_sarif_create: true  
            #polaris_reports_sarif_groupSCAIssues: true
            #polaris_reports_sarif_issue_types: 'SCA,SAST'
            #polaris_reports_sarif_file_path: '/Users/madhavanr/GitHubTest_E2E/sarif_Path/Polris_Sarif_Reports.json' # File path (including file name) where SARIF report is created.
@@ -113,11 +113,12 @@ jobs:
         # github_token: ${{ secrets.GITHUB_TOKEN }} # Required when polaris_upload_sarif_report is set as true
  ### Below configuration is used to enable feedback from Polaris security testing as pull request comment
            polaris_prComment_enabled: true
-           github_token: ${{ secrets.BD_GITHUB_TOKEN }}
+           #github_token: ${{ secrets.BD_GITHUB_TOKEN }}
+           github_token: ${{ secrets.BD_TOKEN_PERSONAL }}
         
                 ### Mark build status if policy violating issues are found
         # Rapid Scans
-           polaris_test_sast_Type: 'SAST_RAPID'   
+           #polaris_test_sast_Type: 'SAST_RAPID'   
            #polaris_test_sast_Type: 'SAST_FULL'      
            mark_build_status: 'success'
            
