@@ -41,7 +41,8 @@ jobs:
           coverity_policy_view: 'Outstanding Issues' 
         ### PULL REQUEST COMMENTS:
           coverity_prComment_enabled: true
-          github_token: ${{ secrets.BD_GITHUB_TOKEN }}  # Black Duck API token from secrets
+          #github_token: ${{ secrets.BD_GITHUB_TOKEN }}  # Black Duck API token from secrets
+          github_token: ${{ secrets.BD_TOKEN_PERSONAL }}
   
            ### Uncomment below configuration if Bridge diagnostic files needs to be uploaded
           #include_diagnostics: true
