@@ -26,7 +26,7 @@ jobs:
            # HTTPS_PROXY: ${{ secrets.PROXY }}
           
         with:
-          blackducksca_externalIssues_create: true
+          #blackducksca_externalIssues_create: true
           #blackducksca_externalIssues_severities: "Low"
           #blackducksca_externalIssues_groupSCAIssues: false
           blackducksca_externalIssues_maxCount: 2
